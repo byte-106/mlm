@@ -9,7 +9,7 @@
             </item>
             <item label="Micro" icon="/usr/share/icons/Papirus-Light/48x48/categories/micro.svg">
                 <action name="Execute">
-                    <command>foot micro</command>
+                    <command>alacritty -e micro</command>
                 </action>
             </item>
             <item label="Sublime Text" icon="/usr/share/icons/Papirus-Light/48x48/categories/sublime-text.svg">
@@ -224,26 +224,6 @@
                     <command>/usr/bin/avahi-discover</command>
                 </action>
             </item>
-            <item label="Btop++" icon="/usr/share/icons/Papirus-Light/48x48/categories/btop.svg">
-                <action name="Execute">
-                    <command>foot btop</command>
-                </action>
-            </item>
-            <item label="Foot" icon="/usr/share/icons/Papirus-Light/48x48/categories/foot.svg">
-                <action name="Execute">
-                    <command>foot</command>
-                </action>
-            </item>
-            <item label="Foot Client" icon="/usr/share/icons/Papirus-Light/48x48/categories/foot.svg">
-                <action name="Execute">
-                    <command>footclient</command>
-                </action>
-            </item>
-            <item label="Foot Server" icon="/usr/share/icons/Papirus-Light/48x48/categories/foot.svg">
-                <action name="Execute">
-                    <command>foot --server</command>
-                </action>
-            </item>
             <item label="Hardware Locality Lstopo" icon="/usr/share/icons/Papirus-Light/48x48/categories/hwloc.svg">
                 <action name="Execute">
                     <command>lstopo</command>
@@ -251,7 +231,7 @@
             </item>
             <item label="Htop" icon="/usr/share/pixmaps/htop.png">
                 <action name="Execute">
-                    <command>foot htop</command>
+                    <command>alacritty -e htop</command>
                 </action>
             </item>
             <item label="Stacer" icon="/usr/share/icons/Papirus-Light/48x48/categories/stacer.svg">
@@ -306,16 +286,6 @@
                     <command>thunar --bulk-rename</command>
                 </action>
             </item>
-            <item label="Gammastep" icon="/usr/share/icons/Papirus-Light/48x48/categories/gammastep.svg">
-                <action name="Execute">
-                    <command>foot gammastep</command>
-                </action>
-            </item>
-            <item label="Gammastep Indicator" icon="/usr/share/icons/Papirus-Light/48x48/categories/gammastep.svg">
-                <action name="Execute">
-                    <command>gammastep-indicator</command>
-                </action>
-            </item>
             <item label="LocalSend" icon="/usr/share/icons/hicolor/128x128/apps/localsend.png">
                 <action name="Execute">
                     <command>localsend</command>
@@ -323,7 +293,7 @@
             </item>
             <item label="Micro" icon="/usr/share/icons/Papirus-Light/48x48/categories/micro.svg">
                 <action name="Execute">
-                    <command>foot micro</command>
+                    <command>alacritty -e micro</command>
                 </action>
             </item>
             <item label="Mousepad" icon="/usr/share/icons/Papirus-Light/48x48/categories/org.xfce.mousepad.svg">
@@ -375,7 +345,7 @@
         <separator />
         <item label="Terminal" icon="/usr/share/icons/Papirus-Light/48x48/apps/terminal.svg">
             <action name="Execute">
-                <command>foot</command>
+                <command>alacritty</command>
             </action>
         </item>
         <item label="Reconfigure" icon="/usr/share/icons/Papirus-Light/48x48/apps/system-reboot.svg">
