@@ -96,10 +96,6 @@ found && /color *=/ {print $2; exit}
 magick "$hyprlock_albumart_icon" -channel RGB -fill "$hyprlock_icon_color" -colorize 100 "$hyprlock_albumart_icon"
 echo "Recolored: ${hyprlock_albumart_icon##*/} to $hyprlock_icon_color"
 
-# rofi-tube delete history icon
-delete_icon="$HOME/.config/rofi/rofi-tube/delete_icon.png"
-magick "$delete_icon" -channel RGB -fill "$fg_color" -colorize 100 "$delete_icon"
-
 # Prevent old cached album art from being shown when using fallback image
 [ -f "$HOME/.config/hypr/hyprlock/nowplaying/album_art.webp" ] && rm "$HOME/.config/hypr/hyprlock/nowplaying/album_art.webp"
 [ -f "$HOME/.config/rofi/nowplaying/album_art.webp" ] && rm "$HOME/.config/rofi/nowplaying/album_art.webp"

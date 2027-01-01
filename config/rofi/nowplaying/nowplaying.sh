@@ -264,45 +264,6 @@ fetch_data() {
 ############################################################################################
 ############################################################################################
 
-########################
-# ROFI-TUBE CONTROL
-########################
-
-control_rofitube() {
-    local cmd="$1"
-    local config_dir="$HOME/.config/rofi/rofi-tube"
-    local conf_file="$config_dir/rofi-tube.conf"
-    local script_path="$config_dir/rofi-tube.sh"
-    local pid_file="$config_dir/rofi-tube.pid"
-
-    # Check if PID file exists and process is running
-    if [[ -f "$pid_file" ]]; then
-        local pid=$(<"$pid_file")
-        if [[ $(ps -p "$pid" -o cmd=) == *rofi-tube.sh* ]]; then
-            local conf_player
-            conf_player=$(grep "^player=" "$conf_file" | cut -d'"' -f2)
-
-            # Match rofi-tube player to active player
-            if [[ "$conf_player" == "$active_player"* ]] && [[ "$active_player" == "mpv"* || "$active_player" == "vlc"* ]]; then
-                # Map playerctl commands to rofi-tube flags
-                case "$cmd" in
-                "next")
-                    "$script_path" "--next"
-                    ;;
-                "previous")
-                    "$script_path" "--previous"
-                    ;;
-                *)
-                    return 1
-                    ;;
-                esac
-                return 0
-            fi
-        fi
-    fi
-    return 1
-}
-
 # Send commands to player
 
 player_do() {
@@ -310,13 +271,6 @@ player_do() {
 
     [ -n "$active_player" ] || return 1
 
-    # Try to control rofi-tube first (for next/previous)
-    if [[ "$cmd" == "next" || "$cmd" == "previous" ]]; then
-        if control_rofitube "$cmd"; then
-            return 0
-        fi
-    fi
-    # Control players normally if rofi-tube isn't running
     playerctl -p "$active_player" "$cmd"
 }
 

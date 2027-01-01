@@ -51,9 +51,6 @@ update_notification_icon_color="$HOME/.config/dunst/change_icon_color.sh"
 # Nowplaying
 rofi_np_script="$HOME/.config/rofi/nowplaying/nowplaying.sh"
 
-# Rofi tube
-update_playlist_theme="$HOME/.config/rofi/rofi-tube/rofi_alpha_changer.sh"
-
 # Check if GTK3 settings file exists
 if [ ! -f "$gtk3_settings_file" ]; then
     echo "Error: $gtk3_settings_file not found."
@@ -255,7 +252,5 @@ rm -f "$hyprlock_np_dir/album_art.webp" "$rofi_np_dir/album_art.webp" 2>/dev/nul
 
 # updates the notification icon color
 "$update_notification_icon_color"
-# updates rofi-tube playlist theme
-"$update_playlist_theme"
 
 exit 0

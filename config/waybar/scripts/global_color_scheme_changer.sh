@@ -16,9 +16,6 @@ gtk_theme_reload="$HOME/.config/gtk-3.0/live_reload_gtk3.sh"
 # Mpv theme updater
 mpv_theme_updater="$HOME/.config/mpv/script-opts/update_theme.sh"
 
-# Rofi tube
-update_playlist_theme="$HOME/.config/rofi/rofi-tube/rofi_alpha_changer.sh"
-
 # Notification icon color changer
 update_notification_icon_color="$HOME/.config/dunst/change_icon_color.sh"
 
@@ -87,8 +84,6 @@ if [ -n "$selected_color" ]; then
     pgrep -x labwc >/dev/null && labwc --reconfigure
     # updates the notification icon color
     "$update_notification_icon_color"
-    # updates rofi-tube playlist theme
-    "$update_playlist_theme"
     # deletes the artfiles to make a refresh
     rm -f "/tmp/nowplaying/album_art.webp" "/tmp/nowplaying/hypr/album_art.webp" 2>/dev/null
     # send notification

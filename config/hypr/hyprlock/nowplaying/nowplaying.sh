@@ -77,27 +77,6 @@ if [[ "$active_player_priority" -lt 3 && "$cached_player_priority" -ge 1 ]]; the
     active_player_artist="$cached_player_artist"
 fi
 
-########################
-# ROFI-TUBE CONTROL
-########################
-control_rofitube() {
-    local cmd="$1"
-    local config_dir="$HOME/.config/rofi/rofi-tube"
-    local conf_file="$config_dir/rofi-tube.conf"
-    local script_path="$config_dir/rofi-tube.sh"
-    local pid=$(<"$config_dir/rofi-tube.pid")
-
-    if [[ $(ps -p "$pid" -o cmd=) == *rofi-tube.sh* ]]; then
-        local conf_player
-        conf_player=$(grep "^player=" "$conf_file" | cut -d'"' -f2)
-        if [[ "$active_player" == *"$conf_player"* ]] && [[ "$active_player" == *"mpv"* || "$active_player" == *"vlc"* ]]; then
-            "$script_path" "$cmd"
-            return 0
-        fi
-    fi
-    return 1
-}
-
 # New functions for buttons
 cleanup() {
     rm -f "$art_file" "$title_cache_file" "$player_cache_file" 2>/dev/null
@@ -120,19 +99,15 @@ case "$1" in
     exit 0
     ;;
 --next)
-    if ! control_rofitube "--next"; then
-        player_do next
-        sleep 3
-        cleanup
-    fi
+    player_do next
+    sleep 3
+    cleanup
     exit 0
     ;;
 --previous)
-    if ! control_rofitube "--previous"; then
-        player_do previous
-        sleep 3
-        cleanup
-    fi
+    player_do previous
+    sleep 3
+    cleanup
     exit 0
     ;;
 --get-previous-btn)

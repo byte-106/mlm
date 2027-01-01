@@ -17,9 +17,6 @@ gtk_theme_reload="$HOME/.config/gtk-3.0/live_reload_gtk3.sh"
 # Notification icon color changer
 update_notification_icon_color="$HOME/.config/dunst/change_icon_color.sh"
 
-# Rofi tube
-update_playlist_theme="$HOME/.config/rofi/rofi-tube/rofi_alpha_changer.sh"
-
 # Source theme.sh.
 # This script defines the "apply_theme" function:
 #   apply_theme <light|dark> [skip_matugen_generation]
@@ -38,16 +35,12 @@ if [[ $(<"$system_theme") == "dark" ]]; then
     # This skips updating the color scheme in the GTK CSS file while still
     # alternating between theme_1 and theme_2 to force GTK to reload the theme.
     "$gtk_theme_reload" "no_color_change"
-    # updates rofi-tube playlist theme
-    "$update_playlist_theme"
     echo "Switched to light theme."
 else
     # Switch to dark theme
     apply_theme "dark"
     # RUN THEME CHANGER
     "$gtk_theme_reload" "no_color_change"
-    # updates rofi-tube playlist theme
-    "$update_playlist_theme"
     echo "Switched to dark theme."
 fi
 
