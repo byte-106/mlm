@@ -19,10 +19,11 @@ If you enjoy this project, consider giving it a star!
 
 ---
 
+- **[Fork Notes & Removed Components](#fork-notes--removed-components)**
 - **[Installation](#installation)**
 - **[Dependencies](#dependencies)**
 - **[Keybindings](#keybindings)**
-- **[Configuring shell to use Alarm and Timer script from terminal](#configuration)**
+- **[Configuring shell to use Alarm script from terminal](#configuration)**
 - **[Configuring](#configuration)**
   - [1. Keybindings](#1-keybindings)
   - [2. Mouse & Touchpad Acceleration](#2-mouse--touchpad-acceleration)
@@ -31,11 +32,53 @@ If you enjoy this project, consider giving it a star!
   - [5. Changing Wallpaper Path](#5-changing-wallpaper-path)
   - [6. Adding context menu in thunar to easily set wallpaper](#6-adding-context-menu-in-thunar-to-easily-set-wallpaer-by-right-clicking-on-images-or-gifs)
   - [7. Changing Lockscreen Profile Photo](#7-changing-lockscreen-profile-photo)
-  - [8. Use TUI Version of todo countdown and clock-calendar](#8-use-tui-version-of-todo-countdown-and-clock-calendar)
+  - [8. Use TUI Version of clock-calendar](#8-use-tui-version-of-clock-calendar)
   - [9. Locale & Input](#9-locale--input)
   - [10. Rofi Tube](#10-rofi-tube)
   - [11. Changing Notification Daemon](#11-changing-notification-daemon)
 - **[Update](#update-and-fixes)**
+
+---
+
+## Fork Notes & Removed Components
+
+This repository (`byte-106/mlm`) is a trimmed-down personal fork of [Harsh-bin/modern-labwc](https://github.com/Harsh-bin/modern-labwc). The documentation below comes from upstream, so use this section as the source of truth for what differs in this fork.
+
+### Removed Components (folders deleted from `config/`)
+
+| Removed path | What it was |
+| :--- | :--- |
+| `config/btop/` | btop system monitor config and Matugen theme |
+| `config/foot/` | Foot Wayland terminal config |
+| `config/kitty/` | Kitty terminal config |
+| `config/rofi/nightlight/` | Night light Rofi applet (used `gammastep`) |
+| `config/rofi/emoji-picker/` | Emoji picker Rofi applet |
+| `config/waybar/scripts/todo/` | Waybar todo widget/scripts |
+| `config/waybar/scripts/timer/` | Waybar timer / stopwatch / pomodoro scripts |
+| `config/waybar/scripts/countdown/` | Waybar countdown scripts |
+
+### What Changed or Was Kept
+
+- **Terminal:** `setup.sh` installs **Alacritty** instead of Foot (`config/alacritty/` is kept).
+- **Installer dependencies:** `gammastep` was removed from `setup.sh` along with Foot; `hyprlock` and `swayidle` are still installed.
+- **Hyprlock is kept:** `config/hypr/` (`hyprlock.conf`, scripts, and assets) is included.
+- **Kept Waybar scripts/features:** Alarm (in `clock_calendar/alarm/`), Clock-Calendar (with Rofi and TUI versions), data monitor + encrypted DNS changer, pin notes, theme toggler, volume/brightness controls, and alpha customizer.
+- **Kept Rofi applets:** launchers, powermenu, wallpaper picker (`wallselect`), clipboard manager, network manager, now playing, screen tool, and Rofi Tube.
+- **Labwc theme pack (`themes.tar.xz`):** contains 4 folders — `matugen-labwc`, `labwc-dark`, `do-not-delete-theme-1`, and `do-not-delete-theme-2` (`labwc-light` was removed). Note: `do-not-delete-theme-1` and `do-not-delete-theme-2` are GTK3 themes required by `gtk-3.0/settings.ini` and `live_reload_gtk3.sh` — keep them installed.
+- **Custom sounds:** `config/labwc/sound/desktop-login.wav` and `device-added.wav` contain custom audio.
+
+### Known Leftover Upstream References in Kept Configs
+
+The following config files still mention removed items from upstream and were intentionally left unchanged for now. Keep these in mind after running `setup.sh`:
+
+- **`config/labwc/rc.xml`:**
+  - `W-Return` still runs `command="foot"`. Change it to `alacritty` for the terminal shortcut to work.
+  - `C-.` (Ctrl+Period) is still bound to the deleted `emoji-picker.sh`. Remove that `<keybind>` block if you don't want it.
+- **`config/waybar/config.jsonc`:** Still lists `custom/todo`, `custom/timer`, and `custom/countdown` in `modules-left`/`modules-right` (and their module definitions), plus an `on-click` action pointing to `night-light.sh`. Remove those module entries if Waybar reports missing scripts.
+- **`config/matugen/config.toml` and `templates/`:** Still contains `[templates.foot]`, `[templates.kitty]`, and `[templates.btop]` blocks and template files. Running Matugen can recreate `~/.config/foot/colors.ini`, `~/.config/kitty/colors.conf`, and `~/.config/btop/themes/matugen.theme` — remove those blocks if you don't want them generated.
+- **`config/labwc/menu.xml` and `menu-generator.py`:** Static menu entries and menu footer still reference `foot` and `btop`.
+- **Window-button toggle (`customize.sh`, `theme.sh`):** Switching away from `matugen-labwc` titlebar buttons in light mode sets Labwc's theme to `labwc-light`, which is no longer in `themes.tar.xz`.
+- **Screenshots/videos in the galleries below** are from upstream and show some removed applets (Nightlight, Todo, Countdown).
 
 ---
 
@@ -49,8 +92,8 @@ If you enjoy this project, consider giving it a star!
 
 - **Preconfigured Themes** - Preconfigured color schemes for labwc, GTK3, GTK4, Rofi, and waybar.
 - **Wallpaper-Based Color Generation** - Generate themes from wallpapers using Matugen.
-- **Rofi Applets** - Useful Rofi Applets
-- **Audio Feedback** - Plays audio on system login and hardware changes.
+- **Rofi Applets** - Launchers, powermenu, wallpaper picker, clipboard, network manager, now playing, screen tool, and Rofi Tube (emoji picker and nightlight removed).
+- **Audio Feedback** - Custom audio on system login (`desktop-login.wav`) and device plug/unplug (`device-added.wav`).
 - **Dynamic Desktop Menu** - A Python-based menu generator that builds beautiful, icon-rich `labwc` root menus with optional custom headers.
 - **Idle Management** - Manage screen dimming, locking and device suspension.
 - **Immersive Hyprlock** - Matugen-themed lockscreen with 'Now Playing' album art and direct wallpaper background rendering (not simple screenshot).
@@ -324,7 +367,6 @@ If you enjoy this project, consider giving it a star!
 ### New Scripts
 
 - `alarm:` A full function alarm with snoozing feature. you can set alarm once, specific day of week or daily with alarm title.
-- `waybar timer:` A waybar timere with `stopwatch`, `countdown` and `pomodoro` mode with sound ofcourse.
 - `data monitor:` A script to monitor internet traffic. It shows internet speed, control data usage (you set data limit for day and month and it will notify when usage reaches 90%. **(It will not disconnect internet connection)**
 - `pin notes:` A script that shows notes as waybar tooltip. It reads the files in `pins` folder in your home directory finds `.txt` file which are your notes and show them as tooltip. You can scroll to switch the notes and also use some basic markup.
   ```
@@ -518,29 +560,36 @@ https://github.com/user-attachments/assets/c450293f-6e24-42b9-bff6-51a4a6371388
 
 **Arch Linux Users:**
 ```bash
-git clone https://github.com/Harsh-bin/modern-labwc/
-cd modern-labwc
+git clone https://github.com/byte-106/mlm/
+cd mlm
 chmod +x setup.sh
 ./setup.sh
 ```
 
+> **Note:** Run `./setup.sh` from inside the cloned repo directory — it uses relative paths (`./config`, `./fonts.tar.xz`, etc.). On an existing setup, it moves any conflicting `~/.config/<folder>` directories into `~/.config/BACKUP/<timestamp>/` before copying fresh ones.
+
 **Other Distributions:**
-1. Install dependencies manually.
-2. Copy config files to `~/.config/` matching the directory structure.
-3. Copy fonts to `~/.local/share/`.
-4. Copy Curso theme to `~/.local/share/icons`.
-5. Copy `matugen-labwc` theme folder to `~/.themes`.
+1. Install dependencies manually (same package list as `setup.sh` below).
+2. Copy config folders from `config/` to `~/.config/` (and `chmod +x` the `.sh` files).
+3. Extract `fonts.tar.xz` into `~/.local/share/` (or copy its fonts) and run `fc-cache -fv`.
+4. Extract `Bibata-Modern-Ice.tar.xz` into `~/.local/share/icons/`.
+5. Extract `themes.tar.xz` into `~/.themes/` — all four included folders (`matugen-labwc`, `labwc-dark`, `do-not-delete-theme-1`, `do-not-delete-theme-2`) are used by the default settings.
 
 ## Dependencies
 
-**For Arch Linux**: Run `setup.sh` to automatically install all dependencies.
+**For Arch Linux**: Run `setup.sh` to automatically install all dependencies (`pacman`).
 
-**For Other Distributions**: Install these packages manually:
+**For Other Distributions**: Install these packages manually (matches `setup.sh`):
 
-`imagemagick`, `labwc`, `wl-clipboard`, `cliphist`, `wl-clip-persist`, `waybar`, `rofi`, `ffmpegthumbnailer`, `ffmpeg`, `dunst`, `matugen`, `foot`, `swww`, `swayidle`,
-`hyprlock`, `qt5-wayland`, `qt5ct`, `qt6ct`, `qt6-wayland`, `nm-connection-editor`, `lxqt-policykit`, `gnome-keyring`, `wf-recorder`, `grim`, `gammastep`, `mpv-mpris`, 
-`slurp`, `playerctl`, `pavucontrol`, `pamixer`, `brightnessctl`, `xdg-desktop-portal`, `xdg-desktop-portal-wlr`, `thunar`, `xfce4-taskmanager`, `jq`, `netcat`, 
-`python-watchdog`, `alsa-utils`, `swayimg`, `otf-font-awesome`, `inter-font`, `ttf-roboto`, `papirus-icon-theme`, `adw-gtk-theme`.
+`imagemagick`, `labwc`, `wl-clipboard`, `cliphist`, `wl-clip-persist`, `waybar`, `rofi`, `ffmpegthumbnailer`,
+`ffmpeg`, `dunst`, `matugen`, `alacritty`, `awww`, `swayidle`, `hyprlock`, `qt5-wayland`,
+`qt5ct`, `qt6ct`, `qt6-wayland`, `nm-connection-editor`, `lxqt-policykit`, `gnome-keyring`, `wf-recorder`, `grim`,
+`mpv-mpris`, `slurp`, `playerctl`, `pavucontrol`, `pamixer`, `brightnessctl`, `xdg-desktop-portal`, `xdg-desktop-portal-wlr`,
+`thunar`, `xfce4-taskmanager`, `jq`, `feh`, `curl`, `yt-dlp`, `socat`, `mpv`,
+`netcat`, `python-watchdog`, `alsa-utils`, `wtype`, `otf-font-awesome`, `inter-font`, `ttf-roboto`, `papirus-icon-theme`,
+`adw-gtk-theme`.
+
+> Wallpaper/background setting supports `awww` (default in `autostart`) with fallback to `swww` if you prefer using `swww` instead.
 
 ---
 
@@ -556,10 +605,10 @@ Keybindings are configured in `~/.config/labwc/rc.xml`.
 - **C**: Ctrl key
 
 **Example of how to edit:**
-To change the terminal (Return key) shortcut:
+To set the terminal (Return key) shortcut to Alacritty (recommended in this fork since Foot was removed):
 ```xml
 <keybind key="W-Return">
-    <action name="Execute" command="foot" />
+    <action name="Execute" command="alacritty" />
 </keybind>
 ```
 
@@ -567,7 +616,7 @@ To change the terminal (Return key) shortcut:
 
 | Key Combination | Action | Description |
 | :--- | :--- | :--- |
-| `W-Return` | Execute | Open Terminal (foot) |
+| `W-Return` | Execute | Open Terminal (`rc.xml` currently ships `foot` — change to `alacritty`) |
 | `F11` | ToggleFullscreen | Toggle fullscreen mode |
 | `W-d` | Execute | Open Rofi Dmenu (Apps Launcher) |
 | `W-c` | Execute | Customization Panel |
@@ -593,8 +642,8 @@ To change the terminal (Return key) shortcut:
 
 ## Configuration
 
-> [!CAUTION]
-> Important Configuration to control `Alarm` and `Timer` script from terminal <br></br>
+> [!NOTE]
+> Terminal alias to manage the `Alarm` script (the `Timer` widget was removed in this fork). <br></br>
 
 <details>
 <summary>
@@ -606,60 +655,11 @@ To change the terminal (Return key) shortcut:
 <br>
 
 > [!WARNING]
-> This script uses syntax compatible with **Bash** and **Zsh**.  
-> It **will not work** on **Fish** or **NuShell** without modification.
+> This uses syntax compatible with **Bash** and **Zsh** (for Fish, use `alias alarm=...` via `alias --save` or a function).
 
-Add the following lines to your `~/.bashrc` or `~/.zshrc` just copy paste it:
+Add the following line to your `~/.bashrc` or `~/.zshrc`:
 
 ```bash
-######################################
-#### To Control Waybar Timer #########
-######################################
-
-timer() {
-    local script_path="$HOME/.config/waybar/scripts/timer/waybar_timer.py"
-
-    if [[ ! -f "$script_path" ]]; then
-        echo "Error: Script not found at $script_path"
-        return 1
-    fi
-
-    if [[ $# -eq 0 ]]; then
-        python3 "$script_path" --help
-        return
-    fi
-
-    case "$1" in
-        # Shortcuts for specific modes
-        sw|stopwatch)
-            python3 "$script_path" stopwatch "${@:2}"
-            ;;
-        cd|countdown)
-            python3 "$script_path" countdown "${@:2}"
-            ;;
-        add)
-            python3 "$script_path" countdown add "${@:2}"
-            ;;
-        pomo|pomodoro)
-            python3 "$script_path" pomodoro "${@:2}"
-            ;;
-        pause|resume|start|reset|toggle|toggle-pause)
-            python3 "$script_path" --current "$1"
-            ;;            
-        # View toggling
-        view|toggle-view)
-            python3 "$script_path" --toggle-view
-            ;;            
-        [0-9]*)
-            python3 "$script_path" countdown "$@"
-            ;;            
-        # Pass anything else directly to the script
-        *)
-            python3 "$script_path" "$@"
-            ;;
-    esac
-}
-
 ###################################
 #### To Manage Alarms #############
 ###################################
@@ -779,31 +779,8 @@ To change the profile picture (pfp), you must replace the `~/.config/hypr/hyprlo
     `path = ~/.config/hypr/hyprlock/user.jpg`
     Change it to: `path = ~/.config/hypr/hyprlock/user.png`.
 
-### 8. Use TUI Version of `todo` `countdown` and `clock-calendar`
-Tui version of these scripts exist to use them you have to modify the waybar `config.jsonc` file 
-
-**Example**
-```
-{
-      "custom/todo":
-      {
-          "format": "\u00a0{}",
-          "exec": "~/.config/waybar/scripts/todo/todo.sh",
-          "on-double-click": "~/.config/waybar/scripts/todo/todo.sh --mark-done",
-
-          /// To use tui on right click use something like this
-         ///  "on-click-right": "foot ~/.config/waybar/scripts/todo/todo.sh --show-tui",
-
-          "on-click-right": "killall rofi || bash ~/.config/waybar/scripts/todo/todo.sh --show-rofi",
-          "on-click-middle": "~/.config/waybar/scripts/todo/todo.sh --middle-click",
-          "return-type": "json",
-          "interval": 5,
-          "tooltip": true
-      },
-}
-```
-
-Note: For `clock-calendar script you have to edit this
+### 8. Use TUI Version of `clock-calendar`
+The `todo` and `countdown` scripts were removed in this fork. A TUI version of `clock-calendar` is still included (`clock_calendar_tui.sh`) — to use it on right click, modify its `custom/clock` entry in Waybar's `config.jsonc`:
 
 ```
       "custom/clock":
@@ -815,8 +792,8 @@ Note: For `clock-calendar script you have to edit this
           "interval": 10,
           "tooltip": true,
 
-          /// To use tui on right click use something like this
-         ///  "on-click-right": "foot ~/.config/waybar/scripts/clock_calendar/clock_calendar.sh --show-tui",
+          /// To use tui on right click use this (run inside a terminal like alacritty):
+         ///  "on-click-right": "alacritty -e ~/.config/waybar/scripts/clock_calendar/clock_calendar.sh --show-tui",
 
           "on-click-right": "killall rofi || bash ~/.config/waybar/scripts/clock_calendar/choose.sh",
           "on-scroll-up": "$HOME/.config/waybar/scripts/clock_calendar/clock_calendar.sh --scroll-up",
