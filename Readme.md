@@ -34,8 +34,7 @@ If you enjoy this project, consider giving it a star!
   - [7. Changing Lockscreen Profile Photo](#7-changing-lockscreen-profile-photo)
   - [8. Use TUI Version of clock-calendar](#8-use-tui-version-of-clock-calendar)
   - [9. Locale & Input](#9-locale--input)
-  - [10. Rofi Tube](#10-rofi-tube)
-  - [11. Changing Notification Daemon](#11-changing-notification-daemon)
+  - [10. Changing Notification Daemon](#10-changing-notification-daemon)
 - **[Update](#update-and-fixes)**
 
 ---
@@ -44,13 +43,15 @@ If you enjoy this project, consider giving it a star!
 
 Personal trimmed-down fork of [Harsh-bin/modern-labwc](https://github.com/Harsh-bin/modern-labwc).
 
-- `removed folders:` `btop`, `foot`, `kitty`, `rofi/nightlight`, `rofi/emoji-picker` and waybar `todo`, `timer`, `countdown` scripts are deleted.
+- `removed folders:` `btop`, `foot`, `kitty`, `rofi/nightlight`, `rofi/emoji-picker`, `rofi/rofi-tube` and waybar `todo`, `timer`, `countdown` scripts are deleted.
 - `terminal:` Alacritty instead of Foot. `setup.sh` installs `alacritty` (and not `foot` or `gammastep`), and `W-Return`, waybar terminal icon and desktop menu open `alacritty`.
 - `matugen:` Removed `foot`, `kitty` and `btop` templates and their blocks in `config.toml` so matugen won't recreate them. `alacritty` template is kept.
-- `waybar:` Removed `todo`, `timer` and `countdown` modules and their CSS from all bar layouts, nightlight click on brightness and nightlight in the bar position customizer.
-- `desktop menu & shutdown:` Removed Foot, Btop++ and Gammastep entries from `menu.xml` and `killall gammastep` from `labwc/shutdown`.
+- `waybar:` Removed `todo`, `timer`, `countdown` and `custom/music` (YouTube) modules, their CSS from all bar layouts, nightlight click on brightness and nightlight in the bar position customizer.
+- `pinned apps (waybar):` Browser icon opens `firefox` (`custom/chrome`), terminal opens `alacritty` (`custom/terminal`), text editor opens `leafpad` (`custom/code`) and file manager stays `thunar` (`custom/thunar`). Module names are unchanged so bar CSS still applies.
+- `dependencies:` `setup.sh` installs `firefox` and `alacritty` via pacman and `leafpad` from AUR using `yay` or `paru`. Removed `gammastep`, `foot` and `netcat` (only used by Rofi Tube).
+- `desktop menu & shutdown:` Removed Proton VPN, Foot, Btop++ and Gammastep entries from the right-click menu (`menu.xml` and `menu-generator.py`) and `killall gammastep` from `labwc/shutdown`.
 - `labwc theme pack (themes.tar.xz):` Contains `matugen-labwc`, `labwc-dark` and the two GTK3 themes (`do-not-delete-theme-1`, `do-not-delete-theme-2`). `labwc-light` was removed, so "Change Titlebar Button Theme" toggles between `matugen-labwc` and `labwc-dark`.
-- `kept:` Hyprlock (`config/hypr`), Alarm and Clock-Calendar scripts (Rofi and TUI), data monitor, pin notes, Rofi Tube, launchers, powermenu, clipboard, network manager, nowplaying, screen tool and wallpaper picker.
+- `kept:` Hyprlock (`config/hypr`), Alarm and Clock-Calendar scripts (Rofi and TUI), data monitor, pin notes, launchers, powermenu, clipboard, network manager, nowplaying, screen tool and wallpaper picker.
 
 ---
 
@@ -347,14 +348,6 @@ Personal trimmed-down fork of [Harsh-bin/modern-labwc](https://github.com/Harsh-
   ```
 - `dns changer:` A script to apply encrypted (DoT) dns to you system (requires systemd.resolved to work). It works!!!
 - `clock-calendar` script for waybar. This script shows calendar tooltip with events.
-- `rofi tube:` A Python script to play youtube videos in mpv or vlc. You can use `Youtube` or `Youtube-music`. It's good if you use it for listening to music. It stores the search history and also has cache function so it's not slow.
-  
-    **Some clarification about this script**
-   - I know that yt-dlp is integrated in mpv by default
-   - I know you can fetch youtube search from yt-dlp and don't need a youtube scrapper
-   - I used these complex function as Youtube scrapper is super fast it takes few seconds maybe 2-3 (depending on internet speed) whereas yt-dlp can take more than 30sec maybe even more than a minute
-   - Providing a direct link to mpv will generate a very long playlist which is time taking and also useless in my point of view i wanted few items only.
-   - One downside of this script is that you can't have an actual playlist in the player and to skip an item you just end the video and it will play next (no previous)
 - `Swaync:` You can use swaync as notification daemon. It will give you buttons in notification and animation.
   
 and few more small scripts...
@@ -472,24 +465,6 @@ and many more small changes...
   </tr>
 </table>
 
-<table>
-  <tr>
-    <td colspan="3" align="center">
-      <h4>Rofi Tube</h4>
-    </td>
-  </tr>
-    <tr>
-    <td align="center"><h6>Mode Selection</h6></td>
-    <td align="center"><h6>Search window with history</h6></td>
-    <td align="center"><h6>Search result window</h6></td>   
-  </tr>
-  <tr>
-    <td><img src="https://github.com/user-attachments/assets/614440ed-e098-4818-ae6d-a2055e677578" alt="img2" width="100%"></td>    
-    <td><img src="https://github.com/user-attachments/assets/6e4df99d-3b2f-4eda-865b-0749d36272c9" alt="img4" width="100%"></td>        
-    <td><img src="https://github.com/user-attachments/assets/878f78ac-5504-416d-9c63-d21bb2e21edf" alt="img4" width="100%"></td> 
-  </tr>
-</table>
-
 ### Videos (unmute video to listen to sound)
 
 https://github.com/user-attachments/assets/a293e78c-6146-41db-a1be-18af4ed766de
@@ -528,14 +503,14 @@ NOTE! Run `./setup.sh` from inside the repo folder. It moves existing folders in
 
 ## Dependencies
 
-**For Arch Linux**: Run `setup.sh` to automatically install all dependencies.
+**For Arch Linux**: Run `setup.sh` to automatically install all dependencies. It uses `pacman` for repo packages and `yay` or `paru` for `leafpad` (AUR).
 
 **For Other Distributions**: Install these packages manually:
 
-`imagemagick`, `labwc`, `wl-clipboard`, `cliphist`, `wl-clip-persist`, `waybar`, `rofi`, `ffmpegthumbnailer`, `ffmpeg`, `dunst`, `matugen`, `alacritty`, `awww`, `swayidle`,
+`imagemagick`, `labwc`, `wl-clipboard`, `cliphist`, `wl-clip-persist`, `waybar`, `rofi`, `ffmpegthumbnailer`, `ffmpeg`, `dunst`, `matugen`, `alacritty`, `firefox`, `awww`, `swayidle`,
 `hyprlock`, `qt5-wayland`, `qt5ct`, `qt6ct`, `qt6-wayland`, `nm-connection-editor`, `lxqt-policykit`, `gnome-keyring`, `wf-recorder`, `grim`, `mpv-mpris`,
 `slurp`, `playerctl`, `pavucontrol`, `pamixer`, `brightnessctl`, `xdg-desktop-portal`, `xdg-desktop-portal-wlr`, `thunar`, `xfce4-taskmanager`, `jq`, `feh`, `curl`, `yt-dlp`,
-`socat`, `mpv`, `netcat`, `python-watchdog`, `alsa-utils`, `wtype`, `otf-font-awesome`, `inter-font`, `ttf-roboto`, `papirus-icon-theme`, `adw-gtk-theme`.
+`socat`, `mpv`, `python-watchdog`, `alsa-utils`, `wtype`, `otf-font-awesome`, `inter-font`, `ttf-roboto`, `papirus-icon-theme`, `adw-gtk-theme`, `leafpad`.
 
 ---
 
@@ -570,7 +545,6 @@ To change the terminal (Return key) shortcut:
 | `W-Delete` | Execute | Power Menu |
 | `W-g` | Execute | Generate desktop root menu (Apps Menu) |
 | `W-s` | Execute | Open Screen Tool (Screenshot/Record) |
-| `W-y` | Execute | Open Rofi Tube (YouTube) |
 | `W-l` | Execute | Lock Session |
 | `W-r` | Reconfigure | Reload Labwc Config |
 | `A-Tab` | NextWindow | Switch to next window |
@@ -653,17 +627,15 @@ You can tweak `config.jsonc` to your needs.
 
 **Example: Change the browser used by the `custom/chrome` module**
 
-- **Open** the file `~/.config/waybar/config.jsonc` and edit `custom/chrome`:
+- **Open** the file `~/.config/waybar/config.jsonc` and edit `custom/chrome` (ships opening `firefox`):
 
 ```json
 "custom/chrome":
 {
-	"format": "",
+	"format": "\uf269",
 	"tooltip": true,
-	"tooltip-format": "Browser",
-	"on-click": "google-chrome-stable",
-	"on-click-right": "chromium",
-	"on-click-middle": "brave"
+	"tooltip-format": "Firefox",
+	"on-click": "firefox"
 }
 ```
 
@@ -672,12 +644,11 @@ You can tweak `config.jsonc` to your needs.
 ```json
 "custom/chrome":
 {
-	"format": "",
+	"format": "\uf269",
 	"tooltip": true,
 	"tooltip-format": "Browser",
-	"on-click": "firefox",
-	"on-click-right": "brave",
-	"on-click-middle": "google-chrome-stable"
+	"on-click": "chromium",
+	"on-click-right": "firefox"
 }
 ```
 Apply the same edit pattern to other `custom/*` modules.
@@ -760,20 +731,7 @@ XKB_DEFAULT_LAYOUT=us
 LANG=en.US.UTF-8
 ```
 
-### 10. Rofi Tube
-You can set the video Quality, Coded and video player by editing `~.config/rofi/rofi-tube/rofi-tube.conf` 
-
-Important Rofi tube will stop working if you use it regularly without using a browser cookie
-To fix this:
-- you have to Download this extension [Get cookies.txt LOCALLY](https://chromewebstore.google.com/detail/get-cookiestxt-locally/cclelndahbckbenkjhflpdbgdldlbecc)
-- Open `Incognito Window` and open youtube and then click this extension and click `Export All Cookies` this will download a `.txt` file
-- Rename that `.txt` file to `youtube-cookies.txt` and move it to `~.config/rofi/rofi-tube/`
-
-***TIP** You can watch youtube in browser for a while to build your feed, then export cookies. so that rofi tube can use that cookie and recommend the videos and music which you like*
-
-*IMPORTANT!!! Don't use your google account cookies as it may block your youtube account*
-
-### 11. Changing Notification Daemon
+### 10. Changing Notification Daemon
 To Change the notification daemon you have to edit the `~/.config/labwc/autostart` file.
 Search the `dunst >/dev/null 2>&1 &` and replace it with `swaync >/dev/null 2>&1 &`
  
