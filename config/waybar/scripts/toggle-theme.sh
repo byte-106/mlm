@@ -51,15 +51,12 @@ else
     echo "Switched to dark theme."
 fi
 
-# Set labwc theme (light or dark) based on current GTK color scheme.
+# Keep non-matugen titlebar buttons on labwc-dark when using preconfigured colors.
 gtk_css="$HOME/.config/gtk-4.0/gtk.css"
 if ! grep -qE '@import\s+"colors/wallpaper\.css"' "$gtk_css"; then
-    if [ "$labwc_theme_2" = true ]; then
-        if grep -qE '@import\s+"colors/(paper|lavender-pastel|everforest-light)\.css"' "$gtk_css"; then
-            sed -i '/<theme>/,/<\/theme>/ s|<name>.*</name>|<name>labwc-light</name>|' "$labwc_rc_xml"
-        else
-            sed -i '/<theme>/,/<\/theme>/ s|<name>.*</name>|<name>labwc-dark</name>|' "$labwc_rc_xml"
-        fi
+    titlebar_theme_file="$labwc_dir/titlebar_button.theme"
+    if [[ -f "$titlebar_theme_file" ]] && [[ $(<"$titlebar_theme_file") != "matugen-labwc" ]]; then
+        sed -i '/<theme>/,/<\/theme>/ s|<name>.*</name>|<name>labwc-dark</name>|' "$labwc_rc_xml"
     fi
 fi
 

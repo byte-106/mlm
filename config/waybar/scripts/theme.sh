@@ -53,7 +53,7 @@ apply_theme() {
         sleep 0.2
         # Updates labwc theme if using theme 2
         if [[ "$labwc_theme_2" = true ]]; then
-            sed -i "/<theme>/,/<\/theme>/ s|<name>.*</name>|<name>labwc-light</name>|" "$labwc_rc_xml"
+            sed -i "/<theme>/,/<\/theme>/ s|<name>.*</name>|<name>labwc-dark</name>|" "$labwc_rc_xml"
         fi
         # Save system theme state to file
         echo "light" >"$system_theme"

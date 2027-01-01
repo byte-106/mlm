@@ -44,7 +44,6 @@ case "$chosen_option" in
     labwc_dir="$HOME/.config/labwc"
     labwc_rc_xml="$labwc_dir/rc.xml"
     titlebar_theme="$labwc_dir/titlebar_button.theme"
-    system_theme="$labwc_dir/system.theme"
 
     # Check currently used window control theme
     current_theme=$(<"$titlebar_theme")
@@ -55,14 +54,9 @@ case "$chosen_option" in
         sed -i "/<theme>/,/<\/theme>/ s|<name>.*</name>|<name>matugen-labwc</name>|" "$labwc_rc_xml"
         echo "matugen-labwc" >"$titlebar_theme"
     else
-        # Choose labwc theme based on system theme
-        if [[ $(<"$system_theme") == "dark" ]]; then
-            sed -i "/<theme>/,/<\/theme>/ s|<name>.*</name>|<name>labwc-dark</name>|" "$labwc_rc_xml"
-            echo "labwc-dark" >"$titlebar_theme"
-        else
-            sed -i "/<theme>/,/<\/theme>/ s|<name>.*</name>|<name>labwc-light</name>|" "$labwc_rc_xml"
-            echo "labwc-light" >"$titlebar_theme"
-        fi
+        # apply labwc-dark theme (labwc-light is not included in this fork)
+        sed -i "/<theme>/,/<\/theme>/ s|<name>.*</name>|<name>labwc-dark</name>|" "$labwc_rc_xml"
+        echo "labwc-dark" >"$titlebar_theme"
     fi
 
     # Reload labwc
