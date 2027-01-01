@@ -19,7 +19,6 @@ main_choice=$(echo -e "$main_options" | rofi -dmenu -mesg "<b>Waybar Customize</
 # Rofi launchers
 clip="$HOME/.config/rofi/clipboard/clipboard.rasi"
 clip_img="$HOME/.config/rofi/clipboard/clipboard_img.rasi"
-nightlight="$HOME/.config/rofi/nightlight/night-light.rasi"
 networkmanager="$HOME/.config/rofi/networkmanager/list.rasi"
 # nowplaying styles
 nowplay_style_dir="$HOME/.config/rofi/nowplaying/styles"
@@ -33,19 +32,17 @@ rofi_position() {
     top)
         loc_val="northeast"
         off_val="5px"
-        sed -i '/mainbox {/,/}/ s|^[[:space:]]*children:.*|    children:                    [ "input-wrapper", "listview" ];|' "$nightlight"
         ;;
     bottom)
         loc_val="southeast"
         off_val="-5px"
-        sed -i '/mainbox {/,/}/ s|^[[:space:]]*children:.*|    children:                    [ "listview", "input-wrapper" ];|' "$nightlight"
         ;;
     *)
         return 1
         ;;
     esac
 
-    local files=("$clip" "$clip_img" "$nightlight" "$networkmanager" "$nowplay_style_dir"/*.rasi)
+    local files=("$clip" "$clip_img" "$networkmanager" "$nowplay_style_dir"/*.rasi)
 
     # Loop through files and apply sed
     for file in "${files[@]}"; do

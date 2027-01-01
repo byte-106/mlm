@@ -20,11 +20,11 @@
       /////////////////////////////////////////////
 
       "modules-left": ["custom/launcher", "custom/chrome", "custom/terminal", "custom/code",
-			 "custom/music", "custom/thunar", "custom/todo", "custom/pins"],
+			 "custom/music", "custom/thunar", "custom/pins"],
 
       "modules-center": ["wlr/taskbar"],
 
-      "modules-right": ["keyboard-state", "custom/timer", "custom/countdown", "custom/data-monitor", "memory",
+      "modules-right": ["keyboard-state", "custom/data-monitor", "memory",
 		         "group/group-tools", "pulseaudio", "backlight", "network", "tray", 
                           "custom/notification", "custom/clock", "custom/power"],
 
@@ -88,12 +88,11 @@
       {
           "device": "acpi_video0", // Assuming acpi_video0, adjust if needed
           "tooltip": true,
-          "tooltip-format": "Brightness {percent}%\nNightlight",
+          "tooltip-format": "Brightness {percent}%",
           "format": "<big>{icon}</big>",
           "format-icons": ["󰃚 ", "󰃞 ", "󰃝 ", "󰃟 ", "󰃠 "],
           "on-scroll-up": "brightnessctl s +5%",
-          "on-scroll-down": "brightnessctl s 5%-",
-          "on-click": "killall rofi || ~/.config/rofi/nightlight/night-light.sh"
+          "on-scroll-down": "brightnessctl s 5%-"
       },
 
       "pulseaudio":
@@ -147,18 +146,6 @@
 
       //// Custom Module 
 
-      "custom/todo":
-      {
-          "format": "\u00a0{}",
-          "exec": "~/.config/waybar/scripts/todo/todo.sh",
-          "on-double-click": "~/.config/waybar/scripts/todo/todo.sh --mark-done",
-          "on-click-right": "killall rofi || ~/.config/waybar/scripts/todo/todo.sh --show-rofi",
-          "on-click-middle": "~/.config/waybar/scripts/todo/todo.sh --middle-click",
-          "return-type": "json",
-          "interval": 5,
-          "tooltip": true
-      },
-
       "custom/pins":
       {
           "exec": "~/.config/waybar/scripts/pin_notes/pin_notes.sh",
@@ -167,29 +154,6 @@
           "on-click": "xdg-open ~/pins",
           "on-scroll-up": "~/.config/waybar/scripts/pin_notes/pin_notes.sh --up",
           "on-scroll-down": "~/.config/waybar/scripts/pin_notes/pin_notes.sh --down"
-      },
-
-      "custom/countdown":
-      {
-          "exec": "~/.config/waybar/scripts/countdown/countdown.sh",
-          "return-type": "json",
-          "format": "{}",
-          "interval": 3600,
-          "on-click-right": "killall rofi || ~/.config/waybar/scripts/countdown/countdown.sh --show-rofi",
-          "on-scroll-up": "~/.config/waybar/scripts/countdown/countdown.sh --scroll-up",
-          "on-scroll-down": "~/.config/waybar/scripts/countdown/countdown.sh --scroll-down"
-      },
-
-      "custom/timer":
-      {
-          "exec": "python3 ~/.config/waybar/scripts/timer/waybar_timer.py --monitor",
-          "return-type": "json",
-          "format": "{}",
-          "on-click": "killall rofi || python3 ~/.config/waybar/scripts/timer/waybar_timer.py --current toggle-pause",
-          "on-click-right": "killall rofi || ~/.config/waybar/scripts/timer/time_input.sh",
-          "on-click-middle": "python3 ~/.config/waybar/scripts/timer/waybar_timer.py --current reset",
-          "on-scroll-up": "python3 ~/.config/waybar/scripts/timer/waybar_timer.py --toggle-view",
-          "on-scroll-down": "python3 ~/.config/waybar/scripts/timer/waybar_timer.py --toggle-view"
       },
 
       "custom/data-monitor":
@@ -250,8 +214,7 @@
           "format": "",
           "tooltip": true,
           "tooltip-format": "Terminal",
-          "on-click": "xfce4-terminal",
-          "on-click-right": "foot"
+          "on-click": "alacritty"
       },
 
       "custom/code":

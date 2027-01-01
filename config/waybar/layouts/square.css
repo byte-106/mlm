@@ -33,8 +33,6 @@ tooltip label {
 #custom-code,
 #custom-music,
 #custom-thunar,
-#custom-todo,
-#custom-countdown,
 #backlight,
 #pulseaudio,
 #memory,
@@ -46,8 +44,7 @@ tooltip label {
 #idle_inhibitor,
 #custom-power,
 #custom-launcher,
-#custom-notification,
-#custom-timer {
+#custom-notification {
     background: @module_bg;
     color: @module_fg;
     padding: 0px 10px;
@@ -60,19 +57,9 @@ tooltip label {
    padding-left: 6px;
 }
 
-#custom-timer {
-    margin-left: 2px;
-    margin-right: 2px;
-}
-
 #custom-power,
-#custom-todo,
 #custom-chrome {
     margin-left: 2px;
-}
-
-#custom-countdown {
-    margin-right: 2px;
 }
 #tray {
     background: @tray;
@@ -134,13 +121,6 @@ tooltip label {
     color: @hover_fg;
 }
 
-#custom-todo:hover,
-#custom-countdown:hover,
-#custom-timer:hover {
-    background: @special;
-    color: @special_fg;
-}
-
 #custom-power:hover {
     background: @power;
     color: @bar_bg;
@@ -168,60 +148,4 @@ tooltip label {
 #taskbar button:hover {
     background: alpha(@hover_bg, 0.15);
     border-bottom-color: alpha(@primary, 0.65);
-}
-
-/* -----------------------------------------------------------------------------
- * STATUS & ALERTS
- * -------------------------------------------------------------------------- */
-
-#custom-timer {
-    font-family: "JetBrainsMono Nerd Font", monospace;
-    font-weight: bold;
-}
-#custom-timer.running {
-    color: @primary;
-}
-#custom-timer.running:hover {
-    background: @hover_bg;
-    color: @hover_fg;
-}
-#custom-timer.paused {
-    color: @power;
-}
-
-/* Pending Tasks */
-#custom-todo.pending {
-    color: @power;
-}
-#custom-todo.pending:hover,
-#custom-timer.paused:hover {
-    background: @power;
-    color: @bar_bg;
-}
-
-/* Critical Animations */
-#custom-timer.expired,
-#custom-countdown.expired {
-    background-color: @power;
-    color: @bar_bg;            
-    animation-name: blink-critical;
-    animation-duration: 2s;
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
-    animation-direction: alternate;
-}
-
-@keyframes blink-critical {
-    0% {
-        background-color: @power;
-        color: @bar_bg;
-    }
-    50% {
-        background-color: @module_bg;
-        color: @power;
-    }
-    100% {
-        background-color: @power;
-        color: @bar_bg;
-    }
 }

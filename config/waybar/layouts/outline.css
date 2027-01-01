@@ -29,7 +29,6 @@ tooltip label {
 #clock,
 #custom-clock,
 #network,
-#custom-todo,
 #memory,
 #custom-clip,
 #custom-snip,
@@ -56,9 +55,7 @@ tooltip label {
 #custom-terminal,
 #custom-code,
 #custom-music,
-#custom-thunar,
-#custom-timer,
-#custom-countdown {
+#custom-thunar {
     background: @module_bg;
     color: @module_fg;
     padding: 0px 10px;
@@ -74,20 +71,14 @@ tooltip label {
    padding-left: 6px;
 }
 
-#custom-countdown {
-    margin-left: 2px;
-}
-
 #pulseaudio,
-#custom-chrome,
-#custom-timer {
+#custom-chrome {
     margin-left: 4px;
     border-radius: 8px 0 0 8px;
 }
 
 #backlight,
-#custom-thunar,
-#custom-countdown {
+#custom-thunar {
     margin-right: 4px;
     border-radius: 0 8px 8px 0;
 }
@@ -101,8 +92,7 @@ tooltip label {
     background: @tray;
 }
 
-#custom-power,
-#custom-timer.paused {
+#custom-power {
     color: @power;
 }
 #keyboard-state {
@@ -151,13 +141,6 @@ tooltip label {
     border-color: @hover_bg;
 }
 
-#custom-todo:hover,
-#custom-countdown:hover,
-#custom-timer:hover {
-    border-color: @special;
-}
-
-
 #custom-power:hover {
     color: @power;
     border-color: @power;
@@ -187,59 +170,4 @@ tooltip label {
 #taskbar button:hover {
     background: transparent;
     border-bottom-color: alpha(@primary, 0.65);
-}
-
-
-/* -----------------------------------------------------------------------------
- * STATUS & ALERTS
- * -------------------------------------------------------------------------- */
-
-#custom-timer {
-    font-family: "JetBrainsMono Nerd Font", monospace;
-    font-weight: bold;
-}
-#custom-timer.running {
-    color: @primary;
-}
-#custom-timer.running:hover {
-    border-color: @hover_bg;
-}
-#custom-timer.paused {
-    color: @power;
-}
-
-/* Pending Tasks */
-#custom-todo.pending {
-    color: @power;
-}
-#custom-todo.pending:hover,
-#custom-timer.paused:hover {
-    border-color: @power;
-}
-
-/* Critical Animations */
-#custom-timer.expired,
-#custom-countdown.expired {
-    border-color: @power;
-    color: @power;            
-    animation-name: blink-critical-outline;
-    animation-duration: 2s;
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
-    animation-direction: alternate;
-}
-
-@keyframes blink-critical-outline {
-    0% {
-        border-color: @power;
-        color: @power;
-    }
-    50% {
-        border-color: transparent;
-        color: alpha(@power, 0.5);
-    }
-    100% {
-        border-color: @power;
-        color: @power;
-    }
 }
