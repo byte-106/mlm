@@ -37,6 +37,7 @@ dependencies=(
     "dunst"
     "matugen"
     "alacritty"
+    "firefox"
     "awww"
     "swayidle"
     "hyprlock"
@@ -63,9 +64,8 @@ dependencies=(
 	"feh"			  # For screenshot tool 
     "curl" 
     "yt-dlp"
-    "socat" 
-    "mpv"             # For rofi-tube mpv control
-    "netcat"          # For rofi-tube vlc control
+    "socat"           # For mpv playlist script
+    "mpv"             # Media player
     "python-watchdog" # For alarm daemon
     "alsa-utils"      # needed for "aplay" command used in scripts
     "wtype"           # For auto-pasting of texts with clipboard manager
@@ -76,6 +76,11 @@ dependencies=(
     "ttf-roboto"
     "papirus-icon-theme"
     "adw-gtk-theme"
+)
+
+# --- AUR Dependencies (require an AUR helper like yay or paru) ---
+aur_dependencies=(
+    "leafpad"
 )
 
 # --- Dependency Checker Function ---
@@ -92,8 +97,15 @@ check_dependencies() {
             missing_pkg+=("$pkg")
         fi
     done
+    # Check for missing AUR packages
+    missing_aur=()
+    for pkg in "${aur_dependencies[@]}"; do
+        if ! pacman -Qi "$pkg" &>/dev/null; then
+            missing_aur+=("$pkg")
+        fi
+    done
     # If everything is installed, return
-    if [ ${#missing_pkg[@]} -eq 0 ]; then
+    if [ ${#missing_pkg[@]} -eq 0 ] && [ ${#missing_aur[@]} -eq 0 ]; then
         echo -e "${green}All dependencies are already installed!${nc}"
         sleep 0.5
         return
@@ -102,6 +114,10 @@ check_dependencies() {
     echo -e "${yellow}The following packages are missing:${nc}"
     for pkg in "${missing_pkg[@]}"; do
         echo -e " - $pkg"
+        sleep 0.1
+    done
+    for pkg in "${missing_aur[@]}"; do
+        echo -e " - $pkg (AUR)"
         sleep 0.1
     done
     echo ""
@@ -118,6 +134,28 @@ check_dependencies() {
         fi
         sleep 0.5
     done
+    # Install missing AUR packages using an AUR helper (run as normal user, not root)
+    if [ ${#missing_aur[@]} -gt 0 ]; then
+        aur_helper=""
+        if command -v yay &>/dev/null; then
+            aur_helper="yay"
+        elif command -v paru &>/dev/null; then
+            aur_helper="paru"
+        fi
+        if [ -z "$aur_helper" ]; then
+            echo -e "${red}No AUR helper (yay or paru) found. Install manually: ${missing_aur[*]}${nc}"
+        else
+            for pkg in "${missing_aur[@]}"; do
+                echo -e "Installing AUR package ${yellow}$pkg${nc} with $aur_helper..."
+                if $aur_helper -S --noconfirm --needed "$pkg"; then
+                    echo -e "${green}Successfully installed $pkg${nc}"
+                else
+                    echo -e "${red}Failed to install $pkg from AUR.${nc}"
+                fi
+                sleep 0.5
+            done
+        fi
+    fi
     echo -e "${green}Dependency check finished.${nc}"
     echo "-------------------------------------------------"
     sleep 0.5

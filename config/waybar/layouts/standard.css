@@ -52,7 +52,6 @@ tooltip label {
 #custom-chrome,
 #custom-terminal,
 #custom-code,
-#custom-music,
 #custom-thunar {
     background: @module_bg;
     color: @module_fg;
@@ -137,7 +136,6 @@ tooltip label {
 #custom-chrome:hover,
 #custom-terminal:hover,
 #custom-code:hover,
-#custom-music:hover,
 #custom-thunar:hover,
 #custom-notification:hover {
     background: @hover_bg;

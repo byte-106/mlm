@@ -20,7 +20,7 @@
       /////////////////////////////////////////////
 
       "modules-left": ["custom/launcher", "custom/chrome", "custom/terminal", "custom/code",
-			 "custom/music", "custom/thunar", "custom/pins"],
+			 "custom/thunar", "custom/pins"],
 
       "modules-center": ["wlr/taskbar"],
 
@@ -201,12 +201,10 @@
 
       "custom/chrome":
       {
-          "format": "",
+          "format": "\uf269",
           "tooltip": true,
-          "tooltip-format": "Browser",
-          "on-click": "google-chrome-stable",
-          "on-click-right": "thorium-browser",
-          "on-click-middle": "brave"
+          "tooltip-format": "Firefox",
+          "on-click": "firefox"
       },
 
       "custom/terminal":
@@ -219,19 +217,10 @@
 
       "custom/code":
       {
-          "format": "",
+          "format": "\uf044",
           "tooltip": true,
-          "tooltip-format": "Code Editor",
-          "on-click": "/opt/sublime_text/sublime_text"
-      },
-
-      "custom/music":
-      {
-          "format": "",
-          "tooltip": true,
-          "tooltip-format": "Youtube",
-          "on-click": "killall rofi 2>/dev/null || ~/.config/rofi/rofi-tube/rofi-tube.sh 2>/dev/null",
-          "on-click-right": "killall rofi 2>/dev/null || ~/.config/rofi/rofi-tube/rofi-tube.sh --show-playlist 2>/dev/null"
+          "tooltip-format": "Leafpad",
+          "on-click": "leafpad"
       },
 
       "custom/thunar":
