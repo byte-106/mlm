@@ -311,12 +311,6 @@ def print_custom_footer(handle, is_static):
 			"icons": ["system-reboot", "view-refresh", "reload"]
 		},
 		{
-			"label": "Proton VPN", 
-			"action": "Execute", 
-			"cmd": "protonvpn-app", 
-			"icons": ["proton-vpn-logo", "network-vpn", "nm-vpn-standalone-lock"]
-		},
-		{
 			"label": "Background", 
 			"action": "Execute", 
 			"cmd": f"sh -c '{userhome}/.config/rofi/wallselect/wallselect.sh'",

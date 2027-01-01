@@ -91,11 +91,6 @@
                     <command>helium-browser</command>
                 </action>
             </item>
-            <item label="Proton VPN" icon="/usr/share/icons/Papirus-Light/48x48/categories/proton-vpn-logo.svg">
-                <action name="Execute">
-                    <command>protonvpn-app</command>
-                </action>
-            </item>
             <item label="Thorium Browser" icon="/usr/share/icons/Papirus-Light/48x48/categories/thorium-browser.svg">
                 <action name="Execute">
                     <command>/usr/bin/thorium-browser</command>
@@ -350,11 +345,6 @@
         </item>
         <item label="Reconfigure" icon="/usr/share/icons/Papirus-Light/48x48/apps/system-reboot.svg">
             <action name="Reconfigure">
-            </action>
-        </item>
-        <item label="Proton VPN" icon="/usr/share/icons/hicolor/scalable/apps/proton-vpn-logo.svg">
-            <action name="Execute">
-                <command>protonvpn-app</command>
             </action>
         </item>
         <item label="Background" icon="/usr/share/icons/Papirus-Light/48x48/apps/preferences-desktop-wallpaper.svg">
