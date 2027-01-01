@@ -54,7 +54,7 @@ case "$chosen_option" in
         sed -i "/<theme>/,/<\/theme>/ s|<name>.*</name>|<name>matugen-labwc</name>|" "$labwc_rc_xml"
         echo "matugen-labwc" >"$titlebar_theme"
     else
-        # apply labwc-dark theme (labwc-light is not included in this fork)
+        # apply labwc-dark theme
         sed -i "/<theme>/,/<\/theme>/ s|<name>.*</name>|<name>labwc-dark</name>|" "$labwc_rc_xml"
         echo "labwc-dark" >"$titlebar_theme"
     fi
