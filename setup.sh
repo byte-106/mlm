@@ -218,6 +218,9 @@ check_dependencies() {
 # --- Installation ---##################
 ########################################
 
+# Ensure standard home directories exist
+mkdir -p "$HOME"/{Desktop,Documents,Downloads,Music,Pictures,Videos,Projects}
+
 check_dependencies
 
 # --- Backup Section ---
