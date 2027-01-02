@@ -127,7 +127,7 @@ What the script does: detects your package manager, installs what it can (best-e
 `imagemagick`, `labwc`, `wl-clipboard`, `cliphist`, `wl-clip-persist`, `waybar`, `rofi`, `ffmpegthumbnailer`, `ffmpeg`, `dunst`, `matugen`, `alacritty`, `awww`, `swayidle`,
 `hyprlock`, `qt5-wayland`, `qt5ct`, `qt6ct`, `qt6-wayland`, `nm-connection-editor`, `lxqt-policykit`, `gnome-keyring`, `wf-recorder`, `grim`, `mpv-mpris`,
 `slurp`, `playerctl`, `pavucontrol`, `pamixer`, `brightnessctl`, `xdg-desktop-portal`, `xdg-desktop-portal-wlr`, `gvfs`, `jq`, `feh`, `curl`, `yt-dlp`,
-`socat`, `mpv`, `python-watchdog`, `alsa-utils`, `wtype`, `bc`, `python-gobject`, `gtk4-layer-shell`, `qt6-5compat`, `qt6-multimedia`, `git`, `base-devel`, `otf-font-awesome`, `inter-font`, `ttf-roboto`, `papirus-icon-theme`, `adw-gtk-theme`, `firefox-bin`, `leafpad`.
+`socat`, `mpv`, `python-watchdog`, `alsa-utils`, `wtype`, `bc`, `python-gobject`, `gtk4-layer-shell`, `qt6-5compat`, `qt6-multimedia`, `git`, `base-devel`, `otf-font-awesome`, `inter-font`, `ttf-roboto`, `papirus-icon-theme`, `adw-gtk-theme`, `archlinux-wallpaper` (Arch repo; installed files are copied into your chosen wallpaper folder), `firefox-bin`, `leafpad`.
 
 ---
 

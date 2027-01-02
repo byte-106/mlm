@@ -65,7 +65,7 @@ dependencies=(
     "pamixer" "brightnessctl" "xdg-desktop-portal" "xdg-desktop-portal-wlr" "gvfs"
     "jq" "feh" "curl" "yt-dlp" "socat" "mpv" "python-watchdog"
     "alsa-utils" "wtype" "bc" "python-gobject" "gtk4-layer-shell" "qt6-5compat" "qt6-multimedia" "git" "base-devel"
-    "otf-font-awesome" "inter-font" "ttf-roboto" "papirus-icon-theme" "adw-gtk-theme"
+    "otf-font-awesome" "inter-font" "ttf-roboto" "papirus-icon-theme" "adw-gtk-theme" "archlinux-wallpaper"
 )
 # "aur_dependencies" = Arch AUR; on other distros these are installed as normal packages (firefox = normal, never ESR).
 aur_dependencies=("firefox-bin" "leafpad")
@@ -361,6 +361,22 @@ if [[ -f "$wall_script" ]]; then
     echo -e "${green}Updated wallpaper path in $wall_script${nc}"
 else
     echo -e "${red}Error: $wall_script not found! Cannot update path.${nc}"
+fi
+
+# Copy archlinux-wallpaper images into the selected wallpaper directory
+arch_bg_src="/usr/share/backgrounds/archlinux"
+if [ -d "$arch_bg_src" ] && [ -d "$final_wall_path" ]; then
+    echo -e "${yellow}Copying Arch Linux wallpapers into $final_wall_path ...${nc}"
+    shopt -s nullglob
+    arch_bgs=("$arch_bg_src"/*.png "$arch_bg_src"/*.jpg "$arch_bg_src"/*.jpeg)
+    shopt -u nullglob
+    if [ ${#arch_bgs[@]} -gt 0 ]; then
+        if [ -w "$final_wall_path" ]; then
+            cp "${arch_bgs[@]}" "$final_wall_path/" && echo -e "${green}Wallpapers copied.${nc}" || echo -e "${yellow}Some wallpapers could not be copied.${nc}"
+        else
+            sudo cp "${arch_bgs[@]}" "$final_wall_path/" && echo -e "${green}Wallpapers copied.${nc}" || echo -e "${yellow}Could not copy wallpapers (permission denied).${nc}"
+        fi
+    fi
 fi
 sleep 1
 
