@@ -22,87 +22,102 @@ timestamp=$(date +%Y%m%d-%H%M%S)
 backup_root="$HOME/.config/BACKUP"
 backup_dir="$backup_root/$timestamp"
 
-# --- Dependencies ---
-# Note: Package names here are optimized for Arch Linux
+# --- Distro / package manager detection (small, best-effort) ---
+PM=""
+detect_pm() {
+    local id="" like=""
+    if [ -f /etc/os-release ]; then . /etc/os-release; id="${ID:-}"; like="${ID_LIKE:-}"; fi
+    case " $id $like " in
+        *" arch "*) PM="pacman" ;;
+        *" debian "*|*" ubuntu "*) PM="apt" ;;
+        *" fedora "*|*" rhel "*) PM="dnf" ;;
+        *" gentoo "*) PM="emerge" ;;
+        *" slackware "*) PM="slackpkg" ;;
+        *)
+            if command -v pacman >/dev/null 2>&1; then PM="pacman"
+            elif command -v apt-get >/dev/null 2>&1; then PM="apt"
+            elif command -v dnf >/dev/null 2>&1; then PM="dnf"
+            elif command -v emerge >/dev/null 2>&1; then PM="emerge"
+            elif command -v slackpkg >/dev/null 2>&1; then PM="slackpkg"; fi ;;
+    esac
+}
+
+# --- Dependencies (logical names; mapped per distro where needed) ---
 dependencies=(
-    "imagemagick"
-    "labwc"
-    "wl-clipboard"
-    "cliphist"
-    "wl-clip-persist"
-    "waybar"
-    "rofi"
-    "ffmpegthumbnailer"
-    "ffmpeg"
-    "dunst"
-    "matugen"
-    "alacritty"
-    "awww"
-    "swayidle"
-    "hyprlock"
-    "qt5-wayland"
-    "qt5ct"
-    "qt6ct"
-    "qt6-wayland"
-    "nm-connection-editor"
-    "lxqt-policykit" # removed gnome polkit
-    "gnome-keyring"
-    "wf-recorder"
-    "grim"
-    "mpv-mpris"
-    "slurp"
-    "playerctl"
-    "pavucontrol"
-    "pamixer"
-    "brightnessctl"
-    "xdg-desktop-portal"
-    "xdg-desktop-portal-wlr"
-    "thunar"
-    "xfce4-taskmanager"
-    "jq"
-	"feh"			  # For screenshot tool 
-    "curl" 
-    "yt-dlp"
-    "socat"           # For mpv playlist script
-    "mpv"             # Media player
-    "python-watchdog" # For alarm daemon
-    "alsa-utils"      # needed for "aplay" command used in scripts
-    "wtype"           # For auto-pasting of texts with clipboard manager
-    "git"             # needed for yay bootstrap
-    "base-devel"      # needed for yay bootstrap
-
-    # Fonts & Themes
-    "otf-font-awesome"
-    "inter-font"
-    "ttf-roboto"
-    "papirus-icon-theme"
-    "adw-gtk-theme"
+    "imagemagick" "labwc" "wl-clipboard" "cliphist" "wl-clip-persist" "waybar" "rofi"
+    "ffmpegthumbnailer" "ffmpeg" "dunst" "matugen" "alacritty" "awww" "swayidle" "hyprlock"
+    "qt5-wayland" "qt5ct" "qt6ct" "qt6-wayland" "nm-connection-editor" "lxqt-policykit"
+    "gnome-keyring" "wf-recorder" "grim" "mpv-mpris" "slurp" "playerctl" "pavucontrol"
+    "pamixer" "brightnessctl" "xdg-desktop-portal" "xdg-desktop-portal-wlr" "thunar"
+    "xfce4-taskmanager" "jq" "feh" "curl" "yt-dlp" "socat" "mpv" "python-watchdog"
+    "alsa-utils" "wtype" "git" "base-devel"
+    "otf-font-awesome" "inter-font" "ttf-roboto" "papirus-icon-theme" "adw-gtk-theme"
 )
+# "aur_dependencies" = Arch AUR; on other distros these are installed as normal packages (firefox = normal, never ESR).
+aur_dependencies=("firefox-bin" "leafpad")
 
-# --- AUR Dependencies (require an AUR helper like yay or paru) ---
-aur_dependencies=(
-    "firefox-bin"
-    "leafpad"
-)
+# Map logical package names to distro package names (small override list).
+map_pkg() {
+    local p="$1"
+    case "$PM:$p" in
+        apt:python-watchdog) echo python3-watchdog ;; dnf:python-watchdog) echo python3-watchdog ;; emerge:python-watchdog) echo dev-python/watchdog ;;
+        apt:otf-font-awesome) echo fonts-font-awesome ;; dnf:otf-font-awesome) echo fontawesome-fonts ;; emerge:otf-font-awesome) echo media-fonts/fontawesome ;;
+        apt:inter-font) echo fonts-inter ;; dnf:inter-font) echo rsms-inter-fonts ;; emerge:inter-font) echo media-fonts/inter ;;
+        apt:ttf-roboto) echo fonts-roboto ;; dnf:ttf-roboto) echo google-roboto-fonts ;; emerge:ttf-roboto) echo media-fonts/roboto ;;
+        apt:adw-gtk-theme) echo adw-gtk3-theme ;; dnf:adw-gtk-theme) echo adw-gtk3-theme ;; emerge:adw-gtk-theme) echo x11-themes/adw-gtk3 ;;
+        apt:qt5-wayland) echo qtwayland5 ;; dnf:qt5-wayland) echo qt5-qtwayland ;; emerge:qt5-wayland) echo "dev-qt/qtwayland:5" ;;
+        apt:qt6-wayland) echo qt6-wayland ;; dnf:qt6-wayland) echo qt6-qtwayland ;; emerge:qt6-wayland) echo "dev-qt/qtwayland:6" ;;
+        apt:base-devel) echo build-essential ;; dnf:base-devel) echo "@development-tools" ;; emerge:base-devel) echo "" ;; slackpkg:base-devel) echo "" ;;
+        emerge:lxqt-policykit) echo lxqt-base/lxqt-policykit ;; emerge:nm-connection-editor) echo net-misc/networkmanager ;; emerge:gnome-keyring) echo gnome-base/gnome-keyring ;;
+        emerge:xdg-desktop-portal-wlr) echo gui-libs/xdg-desktop-portal-wlr ;; emerge:mpv-mpris) echo mpv-plugin/mpv-mpris ;;
+        # firefox: NORMAL ver only, never ESR
+        apt:firefox-bin|apt:firefox) echo firefox ;;
+        dnf:firefox-bin|dnf:firefox) echo firefox ;;
+        emerge:firefox-bin|emerge:firefox) echo www-client/firefox-bin ;;
+        slackpkg:firefox-bin|slackpkg:firefox) echo mozilla-firefox ;;
+        pacman:firefox-bin) echo firefox-bin ;;
+        emerge:leafpad) echo app-editors/leafpad ;;
+        *) echo "$p" ;;
+    esac
+}
 
-# --- AUR Helper Bootstrap ---
+pkg_installed() {
+    local p="$1"
+    case "$PM" in
+        pacman) pacman -Qi "$p" &>/dev/null ;;
+        apt) dpkg -s "$p" &>/dev/null ;;
+        dnf) rpm -q "$p" &>/dev/null ;;
+        emerge) command -v qlist >/dev/null 2>&1 && qlist -I "$p" &>/dev/null || ls -d /var/db/pkg/${p}-* /var/db/pkg/*/${p#*/}-* &>/dev/null ;;
+        slackpkg) ls /var/log/packages/"${p}"-[0-9]* &>/dev/null ;;
+        *) return 1 ;;
+    esac
+}
+
+pkg_install_one() {
+    local p="$1"
+    case "$PM" in
+        pacman) sudo pacman -S --noconfirm --needed "$p" ;;
+        apt) sudo apt-get install -y "$p" ;;
+        dnf) sudo dnf install -y "$p" ;;
+        emerge) sudo emerge --ask=n "$p" ;;
+        slackpkg) sudo slackpkg install "$p" ;;
+        *) return 1 ;;
+    esac
+}
+
+# --- AUR Helper Bootstrap (Arch only) ---
 install_yay() {
     if command -v yay &>/dev/null; then
-        echo -e "${green}yay is already installed.${nc}"
-        return 0
+        echo -e "${green}yay is already installed.${nc}"; return 0
     fi
     echo -e "${blue}Installing yay (AUR helper)...${nc}"
     sudo pacman -S --noconfirm --needed git base-devel
     local tmpdir
-    tmpdir=$(mktemp -d /tmp/opencode/yay.XXXXXX)
-    if git clone https://aur.archlinux.org/yay.git "$tmpdir/yay" &&        (cd "$tmpdir/yay" && makepkg -si --noconfirm --needed); then
-        echo -e "${green}Successfully installed yay.${nc}"
-        rm -rf "$tmpdir"
-        return 0
+    tmpdir=$(mktemp -d "${TMPDIR:-/tmp}/yay.XXXXXX")
+    if git clone https://aur.archlinux.org/yay.git "$tmpdir/yay" && (cd "$tmpdir/yay" && makepkg -si --noconfirm --needed); then
+        echo -e "${green}Successfully installed yay.${nc}"; rm -rf "$tmpdir"; return 0
     else
-        echo -e "${red}Failed to install yay.${nc}"
-        rm -rf "$tmpdir"
-        return 1
+        echo -e "${red}Failed to install yay.${nc}"; rm -rf "$tmpdir"; return 1
     fi
 }
 
@@ -110,77 +125,66 @@ install_yay() {
 check_dependencies() {
     echo -e "${blue}[DEPENDENCY CHECK]${nc} Checking installed packages..."
     sleep 0.5
-    install_cmd="sudo pacman -S --noconfirm --needed"
-    check_cmd="pacman -Qi"
-
-    # Check for missing packages
-    missing_pkg=()
-    for pkg in "${dependencies[@]}"; do
-        if ! pacman -Qi "$pkg" &>/dev/null; then
-            missing_pkg+=("$pkg")
-        fi
-    done
-    # Check for missing AUR packages
-    missing_aur=()
-    for pkg in "${aur_dependencies[@]}"; do
-        if ! pacman -Qi "$pkg" &>/dev/null; then
-            missing_aur+=("$pkg")
-        fi
-    done
-    # If everything is installed, return
-    if [ ${#missing_pkg[@]} -eq 0 ] && [ ${#missing_aur[@]} -eq 0 ]; then
-        echo -e "${green}All dependencies are already installed!${nc}"
-        sleep 0.5
-        return
+    detect_pm
+    if [ -z "$PM" ]; then
+        echo -e "${red}Unsupported distro/package manager.${nc} Install dependencies manually (see docs.md)."
+        return 0
     fi
-    # Install missing packages
-    echo -e "${yellow}The following packages are missing:${nc}"
-    for pkg in "${missing_pkg[@]}"; do
-        echo -e " - $pkg"
-        sleep 0.1
+    echo -e "Detected package manager: ${green}$PM${nc}"
+
+    local missing_pkg=() missing_aur=() manual=() pkg actual
+    for pkg in "${dependencies[@]}"; do
+        actual="$(map_pkg "$pkg")"
+        [ -z "$actual" ] && { manual+=("$pkg (no package for $PM)"); continue; }
+        pkg_installed "$actual" || missing_pkg+=("$actual")
     done
-    for pkg in "${missing_aur[@]}"; do
-        echo -e " - $pkg (AUR)"
-        sleep 0.1
+    for pkg in "${aur_dependencies[@]}"; do
+        actual="$(map_pkg "$pkg")"
+        [ -z "$actual" ] && { manual+=("$pkg (no package for $PM)"); continue; }
+        if [ "$PM" = "pacman" ]; then pkg_installed "$actual" || missing_aur+=("$actual")
+        else pkg_installed "$actual" || missing_pkg+=("$actual"); fi
     done
-    echo ""
-    sleep 0.5
-    echo -e "${blue}Starting installation...${nc}"
-    sleep 0.5
-    # loop through them one by one
+
+    if [ ${#missing_pkg[@]} -eq 0 ] && [ ${#missing_aur[@]} -eq 0 ]; then
+        echo -e "${green}All dependencies are already installed!${nc}"; sleep 0.5; return
+    fi
+
+    echo -e "${yellow}Missing packages:${nc}"
+    for pkg in "${missing_pkg[@]}"; do echo -e " - $pkg"; sleep 0.1; done
+    for pkg in "${missing_aur[@]}"; do echo -e " - $pkg (AUR)"; sleep 0.1; done
+    echo ""; sleep 0.5
+    echo -e "${blue}Starting installation (best-effort)...${nc}"; sleep 0.5
+
+    if [ "$PM" = "apt" ]; then sudo apt-get update -y || true; fi
     for pkg in "${missing_pkg[@]}"; do
         echo -e "Installing ${yellow}$pkg${nc}..."
-        if $install_cmd "$pkg"; then
-            echo -e "${green}Successfully installed $pkg${nc}"
-        else
-            echo -e "${red}Failed to install $pkg (Check your repos).${nc}"
-        fi
-        sleep 0.5
+        if pkg_install_one "$pkg"; then echo -e "${green}Successfully installed $pkg${nc}"
+        else echo -e "${red}Failed to install $pkg (install manually if needed).${nc}"; manual+=("$pkg"); fi
+        sleep 0.2
     done
-    # Ensure yay is installed, then install missing AUR packages (run as normal user, not root)
-    if [ ${#missing_aur[@]} -gt 0 ] || ! command -v yay &>/dev/null; then
+
+    # Arch: make sure yay is installed, then install AUR packages (never firefox-esr)
+    if [ "$PM" = "pacman" ] && { [ ${#missing_aur[@]} -gt 0 ] || ! command -v yay &>/dev/null; }; then
         install_yay
     fi
-    if [ ${#missing_aur[@]} -gt 0 ]; then
-        aur_helper=""
-        if command -v yay &>/dev/null; then
-            aur_helper="yay"
-        elif command -v paru &>/dev/null; then
-            aur_helper="paru"
-        fi
+    if [ "$PM" = "pacman" ] && [ ${#missing_aur[@]} -gt 0 ]; then
+        local aur_helper=""
+        if command -v yay &>/dev/null; then aur_helper="yay"; elif command -v paru &>/dev/null; then aur_helper="paru"; fi
         if [ -z "$aur_helper" ]; then
-            echo -e "${red}No AUR helper (yay or paru) found. Install manually: ${missing_aur[*]}${nc}"
+            echo -e "${red}No AUR helper found. Install manually: ${missing_aur[*]}${nc}"; manual+=("${missing_aur[@]}")
         else
             for pkg in "${missing_aur[@]}"; do
                 echo -e "Installing AUR package ${yellow}$pkg${nc} with $aur_helper..."
-                if $aur_helper -S --noconfirm --needed "$pkg"; then
-                    echo -e "${green}Successfully installed $pkg${nc}"
-                else
-                    echo -e "${red}Failed to install $pkg from AUR.${nc}"
-                fi
-                sleep 0.5
+                if $aur_helper -S --noconfirm --needed "$pkg"; then echo -e "${green}Successfully installed $pkg${nc}"
+                else echo -e "${red}Failed to install $pkg from AUR.${nc}"; manual+=("$pkg"); fi
+                sleep 0.2
             done
         fi
+    fi
+
+    if [ ${#manual[@]} -gt 0 ]; then
+        echo -e "${yellow}Manual attention (not installed / unavailable):${nc}"
+        printf ' - %s\n' "${manual[@]}"
     fi
     echo -e "${green}Dependency check finished.${nc}"
     echo "-------------------------------------------------"
@@ -339,14 +343,21 @@ background_services() {
     echo -e "${yellow}Starting Background Services...${nc}"
     sleep 0.5
     echo "-------------------------------------------------"
-    echo -e "${red} killing existing instances of swww-daemon, dunst and waybar...${nc}"
-    killall -q -w swww-daemon dunst waybar
-    # Run swww-daemon, dunst and waybar
+    echo -e "${red} killing existing instances of wallpaper daemon, dunst and waybar...${nc}"
+    killall -q -w awww-daemon swww-daemon dunst waybar
+    # Run wallpaper daemon (awww preferred, swww fallback), dunst and waybar
     sleep 0.5
-    echo -e "${yellow}Initializing swww-daemon, notification and waybar...${nc}"
+    echo -e "${yellow}Initializing wallpaper daemon, notification and waybar...${nc}"
     sleep 0.5
-    swww-daemon >/dev/null 2>&1 &
-    echo -e "Started ${green}swww-daemon${nc}"
+    if command -v awww-daemon >/dev/null 2>&1; then
+        awww-daemon >/dev/null 2>&1 &
+        echo -e "Started ${green}awww-daemon${nc}"
+    elif command -v swww-daemon >/dev/null 2>&1; then
+        swww-daemon >/dev/null 2>&1 &
+        echo -e "Started ${green}swww-daemon${nc}"
+    else
+        echo -e "${yellow}No awww-daemon/swww-daemon found, skipping wallpaper daemon.${nc}"
+    fi
     sleep 0.5
     dunst >/dev/null 2>&1 &
     echo -e "Started ${green}dunst${nc}"
