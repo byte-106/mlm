@@ -32,7 +32,7 @@ Personal trimmed-down fork of [Harsh-bin/modern-labwc](https://github.com/Harsh-
 - `terminal:` Alacritty instead of Foot. `setup.sh` installs `alacritty` (and not `foot` or `gammastep`), and `W-Return`, waybar terminal icon and desktop menu open `alacritty`.
 - `matugen:` Removed `foot`, `kitty` and `btop` templates and their blocks in `config.toml` so matugen won't recreate them. `alacritty` template is kept.
 - `waybar:` Removed `todo`, `timer`, `countdown` and `custom/music` (YouTube) modules, their CSS from all bar layouts, nightlight click on brightness and nightlight in the bar position customizer.
-- `pinned apps (waybar):` Browser icon opens `firefox` (`custom/chrome`), terminal opens `alacritty` (`custom/terminal`), text editor opens `leafpad` (`custom/code`) and file manager stays `thunar` (`custom/thunar`). Module names are unchanged so bar CSS still applies.
+- `pinned apps (waybar):` Browser icon opens `firefox` (`custom/chrome`), terminal opens `alacritty` (`custom/terminal`), text editor opens `leafpad` (`custom/code`) and file manager opens `loaf` (`custom/loaf`).
 - `dependencies:` `setup.sh` installs `alacritty`, `git` and `base-devel` via pacman, bootstraps `yay` from AUR if needed, then installs `firefox-bin` and `leafpad` via `yay`/`paru`. Removed `gammastep`, `foot` and `netcat` (only used by Rofi Tube).
 - `desktop menu & shutdown:` Removed Proton VPN, Foot, Btop++ and Gammastep entries from the right-click menu (`menu.xml` and `menu-generator.py`) and `killall gammastep` from `labwc/shutdown`.
 - `labwc theme pack (themes.tar.xz):` Contains `matugen-labwc`, `labwc-dark` and the two GTK3 themes (`do-not-delete-theme-1`, `do-not-delete-theme-2`). `labwc-light` was removed, so "Change Titlebar Button Theme" toggles between `matugen-labwc` and `labwc-dark`.
@@ -120,14 +120,14 @@ What the script does: detects your package manager, installs what it can (best-e
 
 ## Dependencies
 
-**Automatic (best-effort):** `setup.sh` supports Arch (`pacman`), Debian/Ubuntu (`apt`), Fedora (`dnf`), Gentoo (`emerge`), Slackware (`slackpkg`). It maps common package names and skips/report ones not in your repos. On Arch it installs `yay` if missing and uses it for AUR packages.
+**Automatic (best-effort):** `setup.sh` supports Arch (`pacman`), Debian/Ubuntu (`apt`), Fedora (`dnf`), Gentoo (`emerge`), Slackware (`slackpkg`). It maps common package names and skips/report ones not in your repos. On Arch it installs `yay` if missing and uses it for AUR packages. Loaf is not in distro repos/AUR, so it is installed with the upstream script (`git clone https://github.com/m-uvex/loaf && cd loaf && chmod +x install.sh && bash install.sh`).
 
 **Manual install (reference / fallback):**
 
 `imagemagick`, `labwc`, `wl-clipboard`, `cliphist`, `wl-clip-persist`, `waybar`, `rofi`, `ffmpegthumbnailer`, `ffmpeg`, `dunst`, `matugen`, `alacritty`, `awww`, `swayidle`,
 `hyprlock`, `qt5-wayland`, `qt5ct`, `qt6ct`, `qt6-wayland`, `nm-connection-editor`, `lxqt-policykit`, `gnome-keyring`, `wf-recorder`, `grim`, `mpv-mpris`,
-`slurp`, `playerctl`, `pavucontrol`, `pamixer`, `brightnessctl`, `xdg-desktop-portal`, `xdg-desktop-portal-wlr`, `thunar`, `xfce4-taskmanager`, `jq`, `feh`, `curl`, `yt-dlp`,
-`socat`, `mpv`, `python-watchdog`, `alsa-utils`, `wtype`, `bc`, `python-gobject`, `gtk4-layer-shell`, `git`, `base-devel`, `otf-font-awesome`, `inter-font`, `ttf-roboto`, `papirus-icon-theme`, `adw-gtk-theme`, `firefox-bin`, `leafpad`.
+`slurp`, `playerctl`, `pavucontrol`, `pamixer`, `brightnessctl`, `xdg-desktop-portal`, `xdg-desktop-portal-wlr`, `gvfs`, `jq`, `feh`, `curl`, `yt-dlp`,
+`socat`, `mpv`, `python-watchdog`, `alsa-utils`, `wtype`, `bc`, `python-gobject`, `gtk4-layer-shell`, `qt6-5compat`, `qt6-multimedia`, `git`, `base-devel`, `otf-font-awesome`, `inter-font`, `ttf-roboto`, `papirus-icon-theme`, `adw-gtk-theme`, `firefox-bin`, `leafpad`.
 
 ---
 

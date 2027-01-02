@@ -19,7 +19,7 @@ A ready-to-use **Labwc** (Wayland) setup with preconfigured themes, Rofi applets
 This is my trimmed-down fork of [Harsh-bin/modern-labwc](https://github.com/Harsh-bin/modern-labwc) — aka *"I deleted things and nothing caught fire (yet)"*.
 
 - **Terminal:** `alacritty` (Foot got voted off the island)
-- **Pinned bar apps:** Firefox (`firefox-bin`), Alacritty, Leafpad, Thunar
+- **Pinned bar apps:** Firefox (`firefox-bin`), Alacritty, Leafpad, Loaf
 - **Gone:** btop/foot/kitty, rofi nightlight/emoji-picker/rofi-tube, waybar todo/timer/countdown, Proton VPN menu entry, gammastep/netcat leftovers
 - **Kept:** Hyprlock, Alarm, Clock-Calendar, data monitor, pin notes, launchers/powermenu/clipboard/network/nowplaying/screen tool/wallpaper picker
 
