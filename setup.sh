@@ -56,6 +56,24 @@ dependencies=(
 # "aur_dependencies" = Arch AUR; on other distros these are installed as normal packages (firefox = normal, never ESR).
 aur_dependencies=("firefox-bin" "leafpad")
 
+# --- Loaf file manager (not in AUR; install via upstream script) ---
+install_loaf() {
+    if command -v loaf &>/dev/null; then
+        echo -e "${green}Loaf is already installed.${nc}"
+        return 0
+    fi
+    echo -e "${blue}Installing Loaf file manager (upstream installer)...${nc}"
+    local tmpdir
+    tmpdir="$(mktemp -d)"
+    if git clone https://github.com/m-uvex/loaf "$tmpdir/loaf" && (cd "$tmpdir/loaf" && chmod +x install.sh && bash install.sh); then
+        echo -e "${green}Successfully installed Loaf.${nc}"
+    else
+        echo -e "${red}Failed to install Loaf automatically.${nc}"
+        echo -e "${yellow}Install manually: git clone https://github.com/m-uvex/loaf && cd loaf && chmod +x install.sh && bash install.sh${nc}"
+    fi
+    rm -rf "$tmpdir"
+}
+
 # Map logical package names to distro package names (small override list).
 map_pkg() {
     local p="$1"
@@ -188,6 +206,9 @@ check_dependencies() {
         echo -e "${yellow}Manual attention (not installed / unavailable):${nc}"
         printf ' - %s\n' "${manual[@]}"
     fi
+    # Loaf is not in distro repos/AUR; install via upstream script.
+    install_loaf
+
     echo -e "${green}Dependency check finished.${nc}"
     echo "-------------------------------------------------"
     sleep 0.5
