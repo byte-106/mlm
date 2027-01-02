@@ -95,6 +95,15 @@
           "on-scroll-down": "brightnessctl s 5%-"
       },
 
+      "battery":
+      {
+          "interval": 60,
+          "format": "{icon}",
+          "tooltip": true,
+          "tooltip-format": "{capacity}%",
+          "format-icons": ["", "", "", "", ""]
+      },
+
       "pulseaudio":
       {
           "format": "<big>{icon}</big>",

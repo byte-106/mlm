@@ -26,6 +26,7 @@ tooltip label {
 
 /* --- Modules: Base --- */
 #custom-data-monitor,
+#battery,
 #clock,
 #custom-clock,
 #network,
@@ -114,6 +115,7 @@ tooltip label {
 
 /* --- Hover Effects --- */
 #custom-data-monitor:hover,
+#battery:hover,
 #clock:hover,
 #custom-clock:hover,
 #network:hover,

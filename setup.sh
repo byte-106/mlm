@@ -311,6 +311,43 @@ echo -e "${green}Themes copied successfully.${nc}"
 echo "-------------------------------------------------"
 sleep 0.5
 
+# --- Laptop Battery Indicator ---
+is_laptop() {
+    if ls /sys/class/power_supply/BAT* >/dev/null 2>&1; then
+        return 0
+    fi
+    if [ -r /sys/class/dmi/id/chassis_type ]; then
+        case "$(cat /sys/class/dmi/id/chassis_type)" in
+            8|9|10|14) return 0 ;;
+        esac
+    fi
+    return 1
+}
+
+enable_battery_indicator() {
+    local bar_config="$HOME/.config/waybar/config.jsonc"
+    if is_laptop && [ -f "$bar_config" ] && command -v python3 >/dev/null 2>&1; then
+        if python3 - "$bar_config" <<'EOF'
+import re, sys
+p = sys.argv[1]
+s = open(p).read()
+m = re.search(r'("modules-right"\s*:\s*\[)(.*?)(\])', s, re.S)
+if m and '"battery"' not in m.group(2):
+    inner = m.group(2)
+    if '"group/group-tools"' in inner and '"pulseaudio"' in inner:
+        inner = inner.replace('"group/group-tools",', '"group/group-tools", "battery",', 1)
+    else:
+        inner = inner.rstrip() + ', "battery"'
+    s = s[:m.start(2)] + inner + s[m.end(2):]
+    open(p, 'w').write(s)
+EOF
+        then
+            echo -e "${green}Laptop detected: battery indicator enabled in Waybar (icon only, hover for %).${nc}"
+        fi
+    fi
+}
+enable_battery_indicator
+
 # --- Add user to groups
 echo -e "${red}Adding user to groups...${nc}"
 sleep 0.5
