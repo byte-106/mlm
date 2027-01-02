@@ -69,6 +69,8 @@ dependencies=(
     "python-watchdog" # For alarm daemon
     "alsa-utils"      # needed for "aplay" command used in scripts
     "wtype"           # For auto-pasting of texts with clipboard manager
+    "git"             # needed for yay bootstrap
+    "base-devel"      # needed for yay bootstrap
 
     # Fonts & Themes
     "otf-font-awesome"
@@ -82,6 +84,27 @@ dependencies=(
 aur_dependencies=(
     "leafpad"
 )
+
+# --- AUR Helper Bootstrap ---
+install_yay() {
+    if command -v yay &>/dev/null; then
+        echo -e "${green}yay is already installed.${nc}"
+        return 0
+    fi
+    echo -e "${blue}Installing yay (AUR helper)...${nc}"
+    sudo pacman -S --noconfirm --needed git base-devel
+    local tmpdir
+    tmpdir=$(mktemp -d /tmp/opencode/yay.XXXXXX)
+    if git clone https://aur.archlinux.org/yay.git "$tmpdir/yay" &&        (cd "$tmpdir/yay" && makepkg -si --noconfirm --needed); then
+        echo -e "${green}Successfully installed yay.${nc}"
+        rm -rf "$tmpdir"
+        return 0
+    else
+        echo -e "${red}Failed to install yay.${nc}"
+        rm -rf "$tmpdir"
+        return 1
+    fi
+}
 
 # --- Dependency Checker Function ---
 check_dependencies() {
@@ -134,7 +157,10 @@ check_dependencies() {
         fi
         sleep 0.5
     done
-    # Install missing AUR packages using an AUR helper (run as normal user, not root)
+    # Ensure yay is installed, then install missing AUR packages (run as normal user, not root)
+    if [ ${#missing_aur[@]} -gt 0 ] || ! command -v yay &>/dev/null; then
+        install_yay
+    fi
     if [ ${#missing_aur[@]} -gt 0 ]; then
         aur_helper=""
         if command -v yay &>/dev/null; then
