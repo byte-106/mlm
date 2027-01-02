@@ -52,7 +52,7 @@ tooltip label {
 #custom-chrome,
 #custom-terminal,
 #custom-code,
-#custom-thunar {
+#custom-loaf {
     background: @module_bg;
     color: @module_fg;
     padding: 0px 10px;
@@ -73,7 +73,7 @@ tooltip label {
 }
 
 #backlight,
-#custom-thunar {
+#custom-loaf {
     margin-right: 4px;
     border-radius: 0 99px 99px 0;
 }
@@ -122,7 +122,7 @@ tooltip label {
 #custom-chrome:hover,
 #custom-terminal:hover,
 #custom-code:hover,
-#custom-thunar:hover,
+#custom-loaf:hover,
 #custom-notification:hover {
     background: @hover_bg;
     color: @hover_fg;

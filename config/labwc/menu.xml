@@ -187,11 +187,6 @@
                     <command>mousepad --preferences</command>
                 </action>
             </item>
-            <item label="Thunar Preferences" icon="/usr/share/icons/Papirus-Light/48x48/categories/org.xfce.thunar.svg">
-                <action name="Execute">
-                    <command>thunar-settings</command>
-                </action>
-            </item>
             <item label="Volume Control" icon="/usr/share/icons/Papirus-Light/48x48/categories/org.pulseaudio.pavucontrol.svg">
                 <action name="Execute">
                     <command>pavucontrol</command>
@@ -234,11 +229,6 @@
                     <command>stacer</command>
                 </action>
             </item>
-            <item label="Task Manager" icon="/usr/share/icons/Papirus-Light/48x48/categories/org.xfce.taskmanager.svg">
-                <action name="Execute">
-                    <command>xfce4-taskmanager</command>
-                </action>
-            </item>
             <item label="Terminal" icon="/usr/share/icons/Papirus-Light/48x48/categories/org.gnome.Terminal.svg">
                 <action name="Execute">
                     <command>gnome-terminal</command>
@@ -249,9 +239,9 @@
                     <command>gnome-terminal --preferences</command>
                 </action>
             </item>
-            <item label="Thunar File Manager" icon="/usr/share/icons/Papirus-Light/48x48/categories/org.xfce.thunar.svg">
+            <item label="Loaf File Manager" icon="/usr/share/icons/Papirus-Light/48x48/categories/system-file-manager.svg">
                 <action name="Execute">
-                    <command>thunar</command>
+                    <command>loaf</command>
                 </action>
             </item>
             <item label="Xfce Terminal" icon="/usr/share/icons/Papirus-Light/48x48/categories/org.xfce.terminal.svg">
@@ -274,11 +264,6 @@
             <item label="Ark" icon="/usr/share/icons/Papirus-Light/48x48/categories/ark.svg">
                 <action name="Execute">
                     <command>ark</command>
-                </action>
-            </item>
-            <item label="Bulk Rename" icon="/usr/share/icons/Papirus-Light/48x48/categories/org.xfce.thunar.svg">
-                <action name="Execute">
-                    <command>thunar --bulk-rename</command>
                 </action>
             </item>
             <item label="LocalSend" icon="/usr/share/icons/hicolor/128x128/apps/localsend.png">
@@ -304,11 +289,6 @@
             <item label="Stacer" icon="/usr/share/icons/Papirus-Light/48x48/categories/stacer.svg">
                 <action name="Execute">
                     <command>stacer</command>
-                </action>
-            </item>
-            <item label="Task Manager" icon="/usr/share/icons/Papirus-Light/48x48/categories/org.xfce.taskmanager.svg">
-                <action name="Execute">
-                    <command>xfce4-taskmanager</command>
                 </action>
             </item>
             <item label="Terminal" icon="/usr/share/icons/Papirus-Light/48x48/categories/org.gnome.Terminal.svg">

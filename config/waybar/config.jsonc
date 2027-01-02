@@ -20,7 +20,7 @@
       /////////////////////////////////////////////
 
       "modules-left": ["custom/launcher", "custom/chrome", "custom/terminal", "custom/code",
-			 "custom/thunar", "custom/pins"],
+			 "custom/loaf", "custom/pins"],
 
       "modules-center": ["wlr/taskbar"],
 
@@ -125,7 +125,7 @@
           "interval": 30,
           "format": "<big>󰍛</big>\u00a0\u00a0{percentage}%",
           "tooltip-format": "Memory: {used:0.1f}G/{total:0.1f}G\nPercentage: {percentage}% used\nAvailable: {avail}G\nSwap: {swapUsed:0.1f}G/{swapTotal:0.1f}G",
-          "on-click": "xfce4-taskmanager"
+          "on-click": "alacritty -e top"
       },
 
       "network":
@@ -223,12 +223,12 @@
           "on-click": "leafpad"
       },
 
-      "custom/thunar":
+      "custom/loaf":
       {
           "format": "",
           "tooltip": true,
-          "tooltip-format": "File Manager",
-          "on-click": "thunar"
+          "tooltip-format": "File Manager (Loaf)",
+          "on-click": "loaf"
       },
 
       //// Tools Section 

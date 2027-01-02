@@ -31,7 +31,7 @@ tooltip label {
 #custom-chrome,
 #custom-terminal,
 #custom-code,
-#custom-thunar,
+#custom-loaf,
 #backlight,
 #pulseaudio,
 #memory,
@@ -103,7 +103,7 @@ tooltip label {
 #custom-chrome:hover,
 #custom-terminal:hover,
 #custom-code:hover,
-#custom-thunar:hover,
+#custom-loaf:hover,
 #custom-notification:hover {
     background: @hover_bg;
     color: @hover_fg;
