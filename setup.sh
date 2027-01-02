@@ -17,6 +17,20 @@ cursor_dest="$HOME/.local/share/icons"
 theme_source="./themes.tar.xz"
 theme_dest="$HOME/.themes/"
 
+# Remove the cloned repo folder when setup finishes (set KEEP_REPO=1 to keep it)
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cleanup_repo() {
+    [ "${KEEP_REPO:-0}" = "1" ] && return 0
+    case "$script_dir" in
+        ""|"/"|"$HOME"|/home) return 0 ;;
+    esac
+    if [ -f "$script_dir/setup.sh" ] && [ -f "$script_dir/fonts.tar.xz" ] && [ -d "$script_dir/config" ]; then
+        cd "$HOME" 2>/dev/null || true
+        rm -rf -- "$script_dir" && echo -e "${green}Removed repo folder: $script_dir${nc}"
+    fi
+}
+trap cleanup_repo EXIT
+
 # Create a timestamped backup folder so we never overwrite previous backups
 timestamp=$(date +%Y%m%d-%H%M%S)
 backup_root="$HOME/.config/BACKUP"

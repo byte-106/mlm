@@ -120,7 +120,7 @@ What the script does: detects your package manager, installs what it can (best-e
 
 ## Dependencies
 
-**Automatic (best-effort):** `setup.sh` creates `Desktop`, `Documents`, `Downloads`, `Music`, `Pictures`, `Videos`, and `Projects` in your home directory and supports Arch (`pacman`), Debian/Ubuntu (`apt`), Fedora (`dnf`), Gentoo (`emerge`), Slackware (`slackpkg`). It maps common package names and skips/report ones not in your repos. On Arch it installs `yay` if missing and uses it for AUR packages. Loaf is not in distro repos/AUR, so it is installed with the upstream script (`git clone https://github.com/m-uvex/loaf && cd loaf && chmod +x install.sh && bash install.sh`).
+**Automatic (best-effort):** `setup.sh` creates `Desktop`, `Documents`, `Downloads`, `Music`, `Pictures`, `Videos`, and `Projects` in your home directory, and deletes its cloned repo folder (e.g. `~/mlm`) when it finishes (run with `KEEP_REPO=1 ./setup.sh` to keep it). It supports Arch (`pacman`), Debian/Ubuntu (`apt`), Fedora (`dnf`), Gentoo (`emerge`), Slackware (`slackpkg`). It maps common package names and skips/report ones not in your repos. On Arch it installs `yay` if missing and uses it for AUR packages. Loaf is not in distro repos/AUR, so it is installed with the upstream script (`git clone https://github.com/m-uvex/loaf && cd loaf && chmod +x install.sh && bash install.sh`).
 
 **Manual install (reference / fallback):**
 
