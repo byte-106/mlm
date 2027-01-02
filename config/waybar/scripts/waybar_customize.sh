@@ -85,7 +85,12 @@ bar_style_menu() {
         bar_position
         ;;
     "Transparency")
-        python3 "$change_alpha"
+        if ! python3 -c "import gi; gi.require_version('Gtk','4.0'); gi.require_version('Gtk4LayerShell','1.0')" >/dev/null 2>&1; then
+            notify-send "Waybar Alpha" "Missing deps for alpha slider (python-gobject + gtk4-layer-shell)." 2>/dev/null || true
+            echo "Missing python-gobject/gtk4-layer-shell for alpha_changer.py"
+        else
+            python3 "$change_alpha"
+        fi
         ;;
     *)
         if [ -n "$selected_option" ]; then

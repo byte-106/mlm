@@ -50,7 +50,7 @@ dependencies=(
     "gnome-keyring" "wf-recorder" "grim" "mpv-mpris" "slurp" "playerctl" "pavucontrol"
     "pamixer" "brightnessctl" "xdg-desktop-portal" "xdg-desktop-portal-wlr" "thunar"
     "xfce4-taskmanager" "jq" "feh" "curl" "yt-dlp" "socat" "mpv" "python-watchdog"
-    "alsa-utils" "wtype" "git" "base-devel"
+    "alsa-utils" "wtype" "bc" "python-gobject" "gtk4-layer-shell" "git" "base-devel"
     "otf-font-awesome" "inter-font" "ttf-roboto" "papirus-icon-theme" "adw-gtk-theme"
 )
 # "aur_dependencies" = Arch AUR; on other distros these are installed as normal packages (firefox = normal, never ESR).
@@ -67,6 +67,8 @@ map_pkg() {
         apt:adw-gtk-theme) echo adw-gtk3-theme ;; dnf:adw-gtk-theme) echo adw-gtk3-theme ;; emerge:adw-gtk-theme) echo x11-themes/adw-gtk3 ;;
         apt:qt5-wayland) echo qtwayland5 ;; dnf:qt5-wayland) echo qt5-qtwayland ;; emerge:qt5-wayland) echo "dev-qt/qtwayland:5" ;;
         apt:qt6-wayland) echo qt6-wayland ;; dnf:qt6-wayland) echo qt6-qtwayland ;; emerge:qt6-wayland) echo "dev-qt/qtwayland:6" ;;
+        apt:python-gobject) echo python3-gi ;; dnf:python-gobject) echo python3-gobject ;; emerge:python-gobject) echo dev-python/pygobject ;;
+        apt:gtk4-layer-shell) echo gir1.2-gtk4layershell-1.0 ;; dnf:gtk4-layer-shell) echo gtk4-layer-shell ;; emerge:gtk4-layer-shell) echo gui-libs/gtk4-layer-shell ;;
         apt:base-devel) echo build-essential ;; dnf:base-devel) echo "@development-tools" ;; emerge:base-devel) echo "" ;; slackpkg:base-devel) echo "" ;;
         emerge:lxqt-policykit) echo lxqt-base/lxqt-policykit ;; emerge:nm-connection-editor) echo net-misc/networkmanager ;; emerge:gnome-keyring) echo gnome-base/gnome-keyring ;;
         emerge:xdg-desktop-portal-wlr) echo gui-libs/xdg-desktop-portal-wlr ;; emerge:mpv-mpris) echo mpv-plugin/mpv-mpris ;;
