@@ -58,7 +58,7 @@ aur_dependencies=("firefox-bin" "leafpad")
 
 # --- Loaf file manager (not in AUR; install via upstream script) ---
 install_loaf() {
-    if command -v loaf &>/dev/null; then
+    if command -v loaf &>/dev/null || [ -x "$HOME/.local/bin/loaf" ]; then
         echo -e "${green}Loaf is already installed.${nc}"
         return 0
     fi

@@ -241,7 +241,7 @@
             </item>
             <item label="Loaf File Manager" icon="/usr/share/icons/Papirus-Light/48x48/categories/system-file-manager.svg">
                 <action name="Execute">
-                    <command>loaf</command>
+                    <command>sh -c 'loaf || $HOME/.local/bin/loaf'</command>
                 </action>
             </item>
             <item label="Xfce Terminal" icon="/usr/share/icons/Papirus-Light/48x48/categories/org.xfce.terminal.svg">
