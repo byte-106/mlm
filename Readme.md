@@ -27,7 +27,7 @@ This is my trimmed-down fork of [Harsh-bin/modern-labwc](https://github.com/Hars
 
 ## Install (the "just yeet it" section)
 
-**Arch Linux** (recommended / the blessed path):
+**Linux** (Arch / Debian / Fedora / Gentoo / Slackware — best-effort):
 
 ```bash
 git clone https://github.com/byte-106/mlm/
@@ -36,10 +36,10 @@ chmod +x setup.sh
 ./setup.sh
 ```
 
-That's it. `setup.sh` installs deps, bootstraps `yay` if missing (for AUR stuff like `firefox-bin` + `leafpad`), and backs up existing `~/.config` folders before copying.  
+That's it. `setup.sh` detects your distro, installs deps (best-effort), bootstraps `yay` on Arch if missing (for AUR stuff like `firefox-bin` + `leafpad`), and backs up existing `~/.config` folders before copying.  
 *It will not make you coffee. Feature request pending.*
 
-> Not on Arch? Manual steps are in [`docs.md`](docs.md#installation).
+> If a package isn't in your repos, the script tells you what to install manually. Details: [`docs.md`](docs.md#installation).
 
 ## Quick notes
 

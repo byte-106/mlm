@@ -100,7 +100,7 @@ and many more small changes...
 
 ## Installation
 
-**Arch Linux Users:**
+**Supported (best-effort auto install):** Arch, Debian/Ubuntu, Fedora, Gentoo, Slackware.
 ```bash
 git clone https://github.com/byte-106/mlm/
 cd mlm
@@ -109,7 +109,9 @@ chmod +x setup.sh
 ```
 NOTE! Run `./setup.sh` from inside the repo folder. It moves existing folders in `~/.config/` to `~/.config/BACKUP/` before copying.
 
-**Other Distributions:**
+What the script does: detects your package manager, installs what it can (best-effort), and reports anything you need to install manually. On **Arch** it also makes sure `yay` is installed (bootstraps it if missing) for AUR packages. It installs normal **Firefox** (`firefox` / `firefox-bin`) — never `firefox-esr`.
+
+**Manual / other distros:**
 1. Install dependencies manually.
 2. Copy config files to `~/.config/` matching the directory structure.
 3. Extract `fonts.tar.xz` to `~/.local/share/` and run `fc-cache -fv`.
@@ -118,9 +120,9 @@ NOTE! Run `./setup.sh` from inside the repo folder. It moves existing folders in
 
 ## Dependencies
 
-**For Arch Linux**: Run `setup.sh` to automatically install all dependencies. It uses `pacman` for repo packages, installs `yay` from AUR if missing, then uses `yay` or `paru` for `firefox-bin` and `leafpad` (AUR).
+**Automatic (best-effort):** `setup.sh` supports Arch (`pacman`), Debian/Ubuntu (`apt`), Fedora (`dnf`), Gentoo (`emerge`), Slackware (`slackpkg`). It maps common package names and skips/report ones not in your repos. On Arch it installs `yay` if missing and uses it for AUR packages.
 
-**For Other Distributions**: Install these packages manually:
+**Manual install (reference / fallback):**
 
 `imagemagick`, `labwc`, `wl-clipboard`, `cliphist`, `wl-clip-persist`, `waybar`, `rofi`, `ffmpegthumbnailer`, `ffmpeg`, `dunst`, `matugen`, `alacritty`, `awww`, `swayidle`,
 `hyprlock`, `qt5-wayland`, `qt5ct`, `qt6ct`, `qt6-wayland`, `nm-connection-editor`, `lxqt-policykit`, `gnome-keyring`, `wf-recorder`, `grim`, `mpv-mpris`,
