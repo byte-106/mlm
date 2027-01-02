@@ -48,7 +48,7 @@ Personal trimmed-down fork of [Harsh-bin/modern-labwc](https://github.com/Harsh-
 - `matugen:` Removed `foot`, `kitty` and `btop` templates and their blocks in `config.toml` so matugen won't recreate them. `alacritty` template is kept.
 - `waybar:` Removed `todo`, `timer`, `countdown` and `custom/music` (YouTube) modules, their CSS from all bar layouts, nightlight click on brightness and nightlight in the bar position customizer.
 - `pinned apps (waybar):` Browser icon opens `firefox` (`custom/chrome`), terminal opens `alacritty` (`custom/terminal`), text editor opens `leafpad` (`custom/code`) and file manager stays `thunar` (`custom/thunar`). Module names are unchanged so bar CSS still applies.
-- `dependencies:` `setup.sh` installs `firefox`, `alacritty`, `git` and `base-devel` via pacman, bootstraps `yay` from AUR if needed, then installs `leafpad` via `yay`/`paru`. Removed `gammastep`, `foot` and `netcat` (only used by Rofi Tube).
+- `dependencies:` `setup.sh` installs `alacritty`, `git` and `base-devel` via pacman, bootstraps `yay` from AUR if needed, then installs `firefox-bin` and `leafpad` via `yay`/`paru`. Removed `gammastep`, `foot` and `netcat` (only used by Rofi Tube).
 - `desktop menu & shutdown:` Removed Proton VPN, Foot, Btop++ and Gammastep entries from the right-click menu (`menu.xml` and `menu-generator.py`) and `killall gammastep` from `labwc/shutdown`.
 - `labwc theme pack (themes.tar.xz):` Contains `matugen-labwc`, `labwc-dark` and the two GTK3 themes (`do-not-delete-theme-1`, `do-not-delete-theme-2`). `labwc-light` was removed, so "Change Titlebar Button Theme" toggles between `matugen-labwc` and `labwc-dark`.
 - `kept:` Hyprlock (`config/hypr`), Alarm and Clock-Calendar scripts (Rofi and TUI), data monitor, pin notes, launchers, powermenu, clipboard, network manager, nowplaying, screen tool and wallpaper picker.
@@ -503,14 +503,14 @@ NOTE! Run `./setup.sh` from inside the repo folder. It moves existing folders in
 
 ## Dependencies
 
-**For Arch Linux**: Run `setup.sh` to automatically install all dependencies. It uses `pacman` for repo packages, installs `yay` from AUR if missing, then uses `yay` or `paru` for `leafpad` (AUR).
+**For Arch Linux**: Run `setup.sh` to automatically install all dependencies. It uses `pacman` for repo packages, installs `yay` from AUR if missing, then uses `yay` or `paru` for `firefox-bin` and `leafpad` (AUR).
 
 **For Other Distributions**: Install these packages manually:
 
-`imagemagick`, `labwc`, `wl-clipboard`, `cliphist`, `wl-clip-persist`, `waybar`, `rofi`, `ffmpegthumbnailer`, `ffmpeg`, `dunst`, `matugen`, `alacritty`, `firefox`, `awww`, `swayidle`,
+`imagemagick`, `labwc`, `wl-clipboard`, `cliphist`, `wl-clip-persist`, `waybar`, `rofi`, `ffmpegthumbnailer`, `ffmpeg`, `dunst`, `matugen`, `alacritty`, `awww`, `swayidle`,
 `hyprlock`, `qt5-wayland`, `qt5ct`, `qt6ct`, `qt6-wayland`, `nm-connection-editor`, `lxqt-policykit`, `gnome-keyring`, `wf-recorder`, `grim`, `mpv-mpris`,
 `slurp`, `playerctl`, `pavucontrol`, `pamixer`, `brightnessctl`, `xdg-desktop-portal`, `xdg-desktop-portal-wlr`, `thunar`, `xfce4-taskmanager`, `jq`, `feh`, `curl`, `yt-dlp`,
-`socat`, `mpv`, `python-watchdog`, `alsa-utils`, `wtype`, `git`, `base-devel`, `otf-font-awesome`, `inter-font`, `ttf-roboto`, `papirus-icon-theme`, `adw-gtk-theme`, `leafpad`.
+`socat`, `mpv`, `python-watchdog`, `alsa-utils`, `wtype`, `git`, `base-devel`, `otf-font-awesome`, `inter-font`, `ttf-roboto`, `papirus-icon-theme`, `adw-gtk-theme`, `firefox-bin`, `leafpad`.
 
 ---
 

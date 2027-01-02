@@ -37,7 +37,6 @@ dependencies=(
     "dunst"
     "matugen"
     "alacritty"
-    "firefox"
     "awww"
     "swayidle"
     "hyprlock"
@@ -82,6 +81,7 @@ dependencies=(
 
 # --- AUR Dependencies (require an AUR helper like yay or paru) ---
 aur_dependencies=(
+    "firefox-bin"
     "leafpad"
 )
 
